@@ -1,11 +1,11 @@
-#include "LRParser.h"
+#include "LiveRangeParser.h"
 #include "StringUtils.h"
 #include <fstream>
 #include <sstream>
 
 using namespace std;
 
-void LRParser::extractRangesFromTokens(const vector<string> &tokens, int lineNo, vector<LiveRange> &targetRanges, vector<string> &errors) {
+void LiveRangeParser::extractRangesFromTokens(const vector<string> &tokens, int lineNo, vector<LiveRange> &targetRanges, vector<string> &errors) {
     LiveRange fragment;
 
     for (const auto &tok : tokens) {
@@ -37,7 +37,7 @@ void LRParser::extractRangesFromTokens(const vector<string> &tokens, int lineNo,
 
 
 
-void LRParser::parseLine(const string &line, int lineNo, map<string, vector<LiveRange>> &perVar, vector<string> &errors) {
+void LiveRangeParser::parseLine(const string &line, int lineNo, map<string, vector<LiveRange>> &perVar, vector<string> &errors) {
     string trimmedLine = StringUtils::trim(line);
     if (trimmedLine.empty() || trimmedLine[0] == '#') return;
 
@@ -61,7 +61,7 @@ void LRParser::parseLine(const string &line, int lineNo, map<string, vector<Live
     extractRangesFromTokens(tokens, lineNo, perVar[varName], errors);
 }
 
-bool LRParser::parse(const string &path, map<string, vector<LiveRange>> &out, vector<string> &errors) {
+bool LiveRangeParser::parse(const string &path, map<string, vector<LiveRange>> &out, vector<string> &errors) {
     ifstream f(path);
     if (!f.is_open()) {
         errors.push_back("Cannot open file: " + path);

@@ -1,34 +1,9 @@
 #include "LRParser.h"
+#include "StringUtils.h"
 #include <fstream>
 #include <sstream>
 
 using namespace std;
-
-string LRParser::trim(const string &s) {
-    size_t left = s.find_first_not_of(" \t\r\n");
-
-    if (left == string::npos) {
-        return "";
-    }
-
-    size_t right = s.find_last_not_of(" \t\r\n");
-    return s.substr(left, right - left + 1);
-}
-
-vector<string> LRParser::splitCSV(const string &s) {
-    vector<string> result;
-    stringstream ss(s);
-    string token;
-
-    while (getline(ss, token, ',')) {
-        string t = trim(token);
-
-        if (!t.empty()) {
-            result.push_back(t);
-        }
-    }
-    return result;
-}
 
 void LRParser::extractRangesFromTokens(const vector<string> &tokens, int lineNo, vector<LiveRange> &targetRanges, vector<string> &errors) {
     LiveRange fragment;
@@ -63,25 +38,21 @@ void LRParser::extractRangesFromTokens(const vector<string> &tokens, int lineNo,
 
 
 void LRParser::parseLine(const string &line, int lineNo, map<string, vector<LiveRange>> &perVar, vector<string> &errors) {
-    string trimmedLine = trim(line);
+    string trimmedLine = StringUtils::trim(line);
     if (trimmedLine.empty() || trimmedLine[0] == '#') return;
 
-    auto colon = trimmedLine.find(':');
-    if (colon == string::npos) {
+    string varName, pointsStr;
+    if (!StringUtils::splitAtColon(trimmedLine, varName, pointsStr)) {
         errors.push_back("Line " + to_string(lineNo) + ": missing ':' separator");
         return;
     }
-
-    string varName = trim(trimmedLine.substr(0, colon));
-    string pointsStr = trim(trimmedLine.substr(colon + 1));
 
     if (varName.empty()) {
         errors.push_back("Line " + to_string(lineNo) + ": empty variable name");
         return;
     }
 
-    auto tokens = splitCSV(pointsStr);
-
+    auto tokens = StringUtils::splitCSV(pointsStr);
     if (tokens.empty()) {
         errors.push_back("Line " + to_string(lineNo) + ": no valid points found for variable '" + varName + "'");
         return;
@@ -92,7 +63,6 @@ void LRParser::parseLine(const string &line, int lineNo, map<string, vector<Live
 
 bool LRParser::parse(const string &path, map<string, vector<LiveRange>> &out, vector<string> &errors) {
     ifstream f(path);
-    
     if (!f.is_open()) {
         errors.push_back("Cannot open file: " + path);
         return false;

@@ -6,7 +6,7 @@ using namespace std;
 set<int> WebBuilder::getAllPoints(const LiveRange &lr) {
     set<int> pts;
     if (lr.start != -1) pts.insert(lr.start);
-    if (lr.end != -1) pts.insert(lr.end);
+    for (int e : lr.ends) pts.insert(e);
     for (int m : lr.midpoints) pts.insert(m);
     return pts;
 }

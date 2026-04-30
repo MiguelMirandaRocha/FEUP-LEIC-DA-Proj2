@@ -18,10 +18,8 @@ void LiveRangeParser::extractRangesFromTokens(const vector<string> &tokens, int 
             } 
 
             else if (suffix == '-') {
-                int val = stoi(tok.substr(0, tok.size() - 1));
-                if (fragment.end != -1) fragment.midpoints.push_back(fragment.end);
-                fragment.end = val;
-            } 
+                fragment.ends.push_back(stoi(tok.substr(0, tok.size() - 1)));
+            }
 
             else {
                 fragment.midpoints.push_back(stoi(tok));
@@ -31,7 +29,7 @@ void LiveRangeParser::extractRangesFromTokens(const vector<string> &tokens, int 
         }
     }
 
-    if (fragment.start != -1 || fragment.end != -1 || !fragment.midpoints.empty())
+    if (fragment.start != -1 || !fragment.ends.empty() || !fragment.midpoints.empty())
         targetRanges.push_back(fragment);
 }
 

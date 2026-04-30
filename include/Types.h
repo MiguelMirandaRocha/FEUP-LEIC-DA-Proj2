@@ -7,7 +7,7 @@
 
 struct LiveRange {
     int start = -1;
-    int end   = -1;
+    std::vector<int> ends;
     std::vector<int> midpoints;
 };
 

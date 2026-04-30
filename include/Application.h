@@ -1,0 +1,31 @@
+#pragma once
+#include "Types.h"
+#include <string>
+#include <vector>
+
+class Application {
+public:
+    Application();
+    ~Application();
+
+    void run();
+
+    void loadLiveRanges(const std::string &path);
+    void loadRegisters(const std::string &path);
+    bool exportResults(const std::string &path) const;
+    void printResults() const;
+
+    bool rangesLoaded() const { return rangesLoaded_; }
+    bool registersLoaded() const { return registersLoaded_; }
+
+    const std::vector<Web>& webs() const { return webs_; }
+    const std::vector<std::string>& errors() const { return errors_; }
+
+private:
+    std::vector<Web> webs_;
+    std::vector<std::string> errors_;
+    bool rangesLoaded_ = false;
+    bool registersLoaded_ = false;
+    int lastK_ = 0;
+    std::string lastAlgo_;
+};

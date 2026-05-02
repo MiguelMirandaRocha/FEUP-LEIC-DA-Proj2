@@ -1,0 +1,31 @@
+# --- EDGE CASE: Infeasible allocation — 3-clique with only 2 registers ---
+#
+# Three variables are simultaneously alive across the same lines.
+# They form a complete graph K3 (triangle / 3-clique).
+# Chromatic number = 3. When only 2 registers are available, the basic
+# algorithm must report failure and assign all webs to memory (M).
+#
+# --- 3-ADDRESS IR ---
+# 01  a = ...
+# 02  b = ...
+# 03  c = ...
+# 04  ... = a + b + c
+#
+# Interference analysis:
+#   a, b, c all share lines 1-4 -> every pair interferes -> K3
+#
+# EXPECTED OUTCOME (with registers: 2, algorithm: basic):
+# Webs: 3
+# Registers used: 0  (infeasible)
+# M: web0
+# M: web1
+# M: web2
+# Program should also issue a warning to the console.
+#
+# EXPECTED OUTCOME (with registers: 3, algorithm: basic):
+# Registers used: 3
+# r0, r1, r2 each assigned to one web — feasible.
+
+a: 1+,2,3,4-
+b: 1+,2,3,4-
+c: 1+,2,3,4-

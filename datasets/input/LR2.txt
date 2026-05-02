@@ -1,0 +1,22 @@
+# --- HIGH-LEVEL CODE ---
+# int x = 10;
+# print(x);
+# int y = 20;
+# print(y);
+#
+# --- 3-ADDRESS IR ---
+# 01 x = 10
+# 02 putparam x
+# 03 call print, 1
+# 04 y = 20
+# 05 putparam y
+# 06 call print, 1
+#
+# --- EXPECTED OUTCOME ---
+# Minimum Registers: 1
+# Webs: 2 (x, y)
+# Interference: None. x dies before y is born.
+# Both webs should safely be assigned to r0.
+
+x: 1+,2,3-
+y: 4+,5,6-

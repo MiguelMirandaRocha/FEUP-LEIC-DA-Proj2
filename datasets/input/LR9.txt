@@ -1,0 +1,29 @@
+# --- EDGE CASE: Non-interference at def/use boundary ---
+#
+# The spec states: two webs do NOT interfere if web A begins (definition, +)
+# at the exact same instruction where web B ends (last use, -).
+#
+# --- 3-ADDRESS IR ---
+# 01  a = ...
+# 02  c = ...
+# 03  b = a + c   <- a and c are USED here (last use), b is DEFINED here
+# 04  ...
+# 05  ...
+#
+# Interference analysis:
+#   a ends at 3 (-), b starts at 3 (+)  -> a and b do NOT interfere
+#   c ends at 5 (-), it overlaps a at line 2 -> a and c DO interfere
+#   c is alive at line 3 (midpoint) when b starts -> b and c DO interfere
+#
+# Graph: a -- c -- b  (path, NOT triangle)
+# Chromatic number: 2
+#
+# EXPECTED OUTCOME:
+# Webs: 3 (a, b, c)
+# Registers needed: 2
+# r0: a, b   (they can share because they do not interfere)
+# r1: c
+
+a: 1+,2,3-
+b: 3+,4,5-
+c: 2+,3,4,5-

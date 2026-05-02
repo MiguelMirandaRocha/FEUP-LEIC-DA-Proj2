@@ -1,0 +1,32 @@
+# --- HIGH-LEVEL CODE ---
+# int sum = 0;
+# int i = 0;
+# do {
+#     int t1 = A[i];
+#     sum = sum + t1;
+#     i = i + 1;
+# } while (i < 10);
+# print(sum);
+#
+# --- 3-ADDRESS IR ---
+# 01 sum = 0
+# 02 i = 0
+# 03 L1: t1 = A[i]
+# 04 sum = sum + t1
+# 05 i = i + 1
+# 06 if i < 10 goto L1
+# 07 putparam sum
+# 08 call print, 1
+#
+# --- EXPECTED OUTCOME ---
+# Minimum Registers: 2
+# Webs: 3 (sum, i, t1)
+# Interference: 'sum' and 'i' interfere heavily because they span the loop.
+# 't1' is short-lived and hands off to 'sum', but interferes with 'i'.
+# sum: r0, i: r1, t1: r0
+
+sum: 1+,2,3,4-
+sum: 4+,5,6,7,8-
+i: 2+,3,4,5-
+i: 5+,6,3-
+t1: 3+,4-

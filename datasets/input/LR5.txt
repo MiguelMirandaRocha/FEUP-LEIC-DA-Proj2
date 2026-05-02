@@ -1,0 +1,23 @@
+# --- HIGH-LEVEL CODE ---
+# int a = 5;
+# int b = 10;
+# a = a + b;
+# print(a);
+#
+# --- 3-ADDRESS IR ---
+# 01 a = 5
+# 02 b = 10
+# 03 a = a + b   <- False handoff happens here
+# 04 putparam a
+# 05 call print, 1
+#
+# --- EXPECTED OUTCOME ---
+# Minimum Registers: 2
+# Webs: 2 (a, b)
+# Interference: a and b interfere!
+# Even though b ends at 3 and the "new" a starts at 3, they shared lines 1 and 2 without handing off. 
+# They must be assigned to different registers (r0, r1).
+
+a: 1+,2,3-
+a: 3+,4,5-
+b: 2+,3-

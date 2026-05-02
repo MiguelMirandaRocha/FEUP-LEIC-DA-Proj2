@@ -1,0 +1,30 @@
+# --- EDGE CASE: Figure 6 from project description (exact reproduction) ---
+#
+# Tests the non-interference rule between a variable that is defined and
+# variables that are last-used at the same instruction.
+#
+# --- 3-ADDRESS IR ---
+# 01  sum = 0
+# 02  i   = 0
+# 03  t0  = n
+# 04  t1  = A[i]
+# 05  sum = t0 + t1    <- t0 and t1 USED here (-), sum DEFINED here (+)
+# 06  res = sum        <- sum USED here (-), res DEFINED here (+)
+#
+# Interference analysis:
+#   t0 alive at 3,4,5 and t1 alive at 4,5 -> t0 and t1 share line 4 -> interfere
+#   t0 ends at 5 (-), sum starts at 5 (+)  -> t0 and sum do NOT interfere
+#   t1 ends at 5 (-), sum starts at 5 (+)  -> t1 and sum do NOT interfere
+#   sum ends at 6 (-), res starts at 6 (+) -> sum and res do NOT interfere
+#
+# EXPECTED OUTCOME:
+# Webs: 4 (t0, t1, sum, res)
+# Registers needed: 2
+# r0: t0, sum, res   (t0 and sum/res do not interfere; sum and res do not interfere)
+# r1: t1             (t1 interferes with t0, can share r0 with sum/res)
+# (or r0: t1, r1: t0, sum, res — both are valid)
+
+t0: 3+,4,5-
+t1: 4+,5-
+sum: 5+,6-
+res: 6+

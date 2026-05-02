@@ -1,0 +1,22 @@
+# --- HIGH-LEVEL CODE ---
+# int x = 10;
+# int t0 = x + 1;
+# x = 20;
+# print(x);
+#
+# --- 3-ADDRESS IR ---
+# 01 x = 10
+# 02 t0 = x + 1
+# 03 x = 20      <- First fragment ends (20 overwrites), second fragment begins
+# 04 putparam x
+# 05 call print, 1
+#
+# --- EXPECTED OUTCOME ---
+# Minimum Registers: 2
+# Webs: 2 (x, t0)
+# Interference: x and t0 interfere!
+# x requires r0, t0 requires r1.
+
+x: 1+,2,3-
+t0: 2+,3-
+x: 3+,4,5-

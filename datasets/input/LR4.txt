@@ -1,0 +1,25 @@
+# --- HIGH-LEVEL CODE ---
+# int a = 1;
+# int b = a + 1;
+# int c = b + 1;
+# int d = c + 1;
+# print(d);
+#
+# --- 3-ADDRESS IR ---
+# 01 a = 1
+# 02 b = a + 1
+# 03 c = b + 1
+# 04 d = c + 1
+# 05 putparam d
+# 06 call print, 1
+#
+# --- EXPECTED OUTCOME ---
+# Minimum Registers: 1
+# Webs: 4 (a, b, c, d)
+# Interference: None. a -> b -> c -> d is a perfect handoff chain.
+# All 4 webs should be painted the same color (e.g., r0).
+
+a: 1+,2-
+b: 2+,3-
+c: 3+,4-
+d: 4+,5,6-

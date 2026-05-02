@@ -1,0 +1,23 @@
+# --- EDGE CASE: Variable defined but never used (dead variable, only + endpoint) ---
+#
+# dead_var is assigned a value at line 2 but is never read again.
+# Its live range contains only a definition point (+) and no use point (-).
+# live_var is a normal variable that does not overlap dead_var.
+#
+# --- 3-ADDRESS IR ---
+# 01  live_var = ...
+# 02  dead_var = ...   <- defined, but value never read
+# 03  ...
+# 04  ... = live_var
+#
+# live_var: lines 1-4, dead_var: line 2 only (no use)
+# dead_var starts at line 2 (inside live_var's range) so they DO interfere.
+#
+# EXPECTED OUTCOME:
+# Webs: 2
+# Registers needed: 2
+# r0: live_var
+# r1: dead_var
+
+live_var: 1+,2,3,4-
+dead_var: 2+

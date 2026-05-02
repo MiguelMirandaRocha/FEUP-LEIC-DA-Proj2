@@ -1,0 +1,22 @@
+# --- EDGE CASE: Same-line range fusion in isolation (i = i + 1 pattern) ---
+#
+# Variable x has two ranges whose endpoints meet at the same line (line 3).
+# The first range ends at line 3 (-) and the second starts at line 3 (+),
+# exactly matching the "i = i + 1" scenario described in the spec.
+# They MUST be fused into a single web.
+#
+# With no other variables present this is the simplest possible fusion test.
+#
+# --- 3-ADDRESS IR ---
+# 01  x = 0          <- first range starts (+)
+# 02  ...
+# 03  x = x + 1      <- first range ends (x read, -), second range starts (x written, +)
+# 04  ...
+# 05  ... = x        <- second range ends (-)
+#
+# EXPECTED OUTCOME:
+# Webs: 1 (two ranges fused into a single web covering lines 1-5)
+# Registers needed: 1
+
+x: 1+,2,3-
+x: 3+,4,5-

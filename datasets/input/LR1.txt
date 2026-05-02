@@ -1,0 +1,30 @@
+    # --- HIGH-LEVEL CODE ---
+# int x = 10;
+# int y = 20;
+# int z = 30;
+# int sum1 = x + y;
+# int sum2 = sum1 + z;
+# return sum2;
+#
+# --- 3-ADDRESS IR ---
+# 01 x = 10
+# 02 y = 20
+# 03 z = 30
+# 04 sum1 = x + y
+# 05 sum2 = sum1 + z
+# 06 ret sum2
+#
+# --- EXPECTED ALLOCATION (MIN 3 REGISTERS REQUIRED) ---
+# x, y, and z are all simultaneously alive at line 03, forming a clique of 3.
+#
+# Example valid register assignment (utilizing handoffs):
+# r0: web0 (x), web3 (sum1), web4 (sum2)
+# r1: web1 (y)
+# r2: web2 (z)
+# (Note: Web IDs might vary depending on map iteration order, but the grouping should hold)
+
+x: 1+,2,3,4-
+y: 2+,3,4-
+z: 3+,4,5-
+sum1: 4+,5-
+sum2: 5+,6-

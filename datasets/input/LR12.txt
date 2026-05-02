@@ -1,0 +1,22 @@
+# --- EDGE CASE: Same variable, two truly disjoint live ranges (no shared lines) ---
+#
+# The two ranges of x share NO line numbers. They must NOT be merged into
+# the same web — they represent distinct, independent value lifetimes.
+# Because they do not overlap they also do not interfere with each other.
+#
+# --- 3-ADDRESS IR ---
+# 01  x = ...
+# 02  ...
+# 03  ... = x
+# ...  (gap — x is dead between lines 3 and 10)
+# 10  x = ...
+# 11  ...
+# 12  ... = x
+#
+# EXPECTED OUTCOME:
+# Webs: 2 (two separate webs for x, both named x but non-overlapping)
+# Registers needed: 1
+# Both webs can share r0 because they do not interfere.
+
+x: 1+,2,3-
+x: 10+,11,12-

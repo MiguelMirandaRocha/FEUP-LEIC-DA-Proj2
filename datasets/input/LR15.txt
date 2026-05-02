@@ -1,0 +1,28 @@
+# --- EDGE CASE: K4 complete graph (4-clique) — greedy coloring under pressure ---
+#
+# Four variables are all simultaneously alive, forming a complete graph K4.
+# The greedy coloring algorithm must correctly assign 4 distinct colors (registers).
+# Any pairing of a register to more than one web would be a bug.
+#
+# --- 3-ADDRESS IR ---
+# 01  a = ...
+# 02  b = ...
+# 03  c = ...
+# 04  d = ...
+# 05  ... = a + b + c + d
+#
+# Interference analysis: every pair (a,b), (a,c), (a,d), (b,c), (b,d), (c,d) interferes.
+# Max clique = 4, chromatic number = 4.
+#
+# EXPECTED OUTCOME (with registers: 4, algorithm: basic):
+# Webs: 4
+# Registers needed: 4
+# r0, r1, r2, r3 each assigned to exactly one distinct web.
+#
+# EXPECTED OUTCOME (with registers: 3, algorithm: basic):
+# Infeasible — all webs assigned to M.
+
+a: 1+,2,3,4,5-
+b: 2+,3,4,5-
+c: 3+,4,5-
+d: 4+,5-

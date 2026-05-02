@@ -1,0 +1,14 @@
+#pragma once
+#include <set>
+#include <vector>
+#include "Graph.h"
+#include "Types.h"
+
+class InterferenceBuilder {
+public:
+    static Graph<int> build(std::vector<Web> &webs);
+
+private:
+    static std::set<int> liveLineSet(const Web &w);
+    static bool interferes(const Web &a, const Web &b);
+};

@@ -23,6 +23,7 @@
 *.dll
 *.so.*
 
+CLAUDE.md
 
 # Fortran module files
 *.mod

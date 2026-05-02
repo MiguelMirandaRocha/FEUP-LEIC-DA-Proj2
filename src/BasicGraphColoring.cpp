@@ -39,7 +39,6 @@ bool BasicGraphColoring::basicColoring(const Graph<int>& graph, int numRegisters
         }
 
         if (!removedAny) {
-            errors.push_back("Basic allocation failed: graph cannot be colored with " + to_string(numRegisters) + " registers.");
             return false;
         }
     }

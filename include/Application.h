@@ -1,4 +1,6 @@
-#pragma once
+#ifndef APPLICATION_H
+#define APPLICATION_H
+
 #include "Types.h"
 #include <string>
 #include <vector>
@@ -12,6 +14,7 @@ public:
 
     void loadLiveRanges(const std::string &path);
     void loadRegisters(const std::string &path);
+    void runAllocation();
     bool exportResults(const std::string &path) const;
     void printResults() const;
 
@@ -29,3 +32,5 @@ private:
     int lastK_ = 0;
     std::string lastAlgo_;
 };
+
+#endif

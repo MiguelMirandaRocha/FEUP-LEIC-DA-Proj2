@@ -3,7 +3,10 @@
 #include "LiveRangeParser.h"
 #include "WebBuilder.h"
 #include "RegistersParser.h"
+#include "InterferenceBuilder.h"
+#include "BasicGraphColoring.h"
 #include <iostream>
+#include <map>
 
 using namespace std;
 
@@ -14,7 +17,7 @@ void Application::loadLiveRanges(const string &path) {
     errors_.clear();
     map<string, vector<LiveRange>> fragments;
     LiveRangeParser::parse(path, fragments, errors_);
-    if (!errors_.empty()) return;
+    if (!errors_.empty()) { return; }
     webs_ = WebBuilder::build(fragments);
     rangesLoaded_ = true;
 }
@@ -23,10 +26,23 @@ void Application::loadRegisters(const string &path) {
     errors_.clear();
     int K; string algo; int algoParam;
     RegistersParser::parse(path, K, algo, algoParam, errors_);
-    if (!errors_.empty()) return;
+    if (!errors_.empty()) { return; }
     lastK_ = K;
     lastAlgo_ = algo;
     registersLoaded_ = true;
+}
+
+void Application::runAllocation() {
+    if (lastAlgo_ != "basic") {
+        cout << "Algorithm '" << lastAlgo_ << "' is not yet implemented.\n";
+        return;
+    }
+    Graph<int> graph = InterferenceBuilder::build(webs_);
+    map<int, int> allocation;
+    vector<string> errors;
+    bool ok = BasicGraphColoring::basicColoring(graph, lastK_, allocation, errors);
+    cout << "Allocation: " << (ok ? "success" : "failed") << "\n";
+    CommandLineInterface::printErrors(errors);
 }
 
 bool Application::exportResults(const string &) const {
@@ -73,7 +89,9 @@ void Application::run() {
             break;
 
         case 4:
-            cout << "Not yet implemented.\n";
+            if (!rangesLoaded_) { cout << "Load a ranges file first.\n"; break; }
+            if (!registersLoaded_) { cout << "Load a registers file first.\n"; break; }
+            runAllocation();
             break;
 
         case 5:

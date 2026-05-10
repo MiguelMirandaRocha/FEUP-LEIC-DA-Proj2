@@ -19,6 +19,8 @@ static void runBatch(int argc, char *argv[], Application &app) {
         return;
     }
 
+    app.runAllocation();
+
     if (argc >= 5) app.exportResults(argv[4]);
     else           app.printResults();
 }

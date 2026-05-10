@@ -61,6 +61,8 @@ void Application::runAllocation() {
                 web.color = it->second;
             }
         }
+    } else {
+        errors_.push_back("Warning: assignment to the provided number of registers was not possible.");
     }
 
     cout << "Allocation: " << (allocationSucceeded_ ? "success" : "failed") << "\n";

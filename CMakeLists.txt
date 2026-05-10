@@ -13,6 +13,7 @@ add_executable(myProg
     src/CommandLineInterface.cpp
     src/BasicGraphColoring.cpp
     src/GraphColoringUtils.cpp
+    src/OutputWriter.cpp
     src/StringUtils.cpp
 )
 target_include_directories(myProg PRIVATE include)
@@ -26,6 +27,7 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/test_parser.cpp")
         src/InterferenceBuilder.cpp
         src/BasicGraphColoring.cpp
         src/GraphColoringUtils.cpp
+        src/OutputWriter.cpp
         src/StringUtils.cpp
     )
     target_include_directories(test_parser PRIVATE include)

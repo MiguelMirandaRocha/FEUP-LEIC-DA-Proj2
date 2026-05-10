@@ -5,6 +5,7 @@
 #include "RegistersParser.h"
 #include "InterferenceBuilder.h"
 #include "BasicGraphColoring.h"
+#include "OutputWriter.h"
 #include <iostream>
 #include <map>
 
@@ -66,11 +67,28 @@ void Application::runAllocation() {
     CommandLineInterface::printErrors(errors_);
 }
 
-bool Application::exportResults(const string &) const {
-    return false;
+bool Application::exportResults(const string &path) const {
+    if (!allocationAttempted_) {
+        cerr << "Run allocation before exporting results.\n";
+        return false;
+    }
+
+    if (!OutputWriter::writeToFile(path, webs_, allocationSucceeded_)) {
+        cerr << "Cannot write output file: " << path << "\n";
+        return false;
+    }
+
+    return true;
 }
 
-void Application::printResults() const {}
+void Application::printResults() const {
+    if (!allocationAttempted_) {
+        cerr << "Run allocation before printing results.\n";
+        return;
+    }
+
+    OutputWriter::write(cout, webs_, allocationSucceeded_);
+}
 
 void Application::run() {
     while (true) {
@@ -116,7 +134,11 @@ void Application::run() {
             break;
 
         case 5:
-            cout << "Not yet implemented.\n";
+            if (!rangesLoaded_) { cout << "Load a ranges file first.\n"; break; }
+            if (!registersLoaded_) { cout << "Load a registers file first.\n"; break; }
+            if (!allocationAttempted_) { runAllocation(); }
+            if (!allocationAttempted_) { break; }
+            exportResults(CommandLineInterface::readString("Output file path: "));
             break;
         }
     }

@@ -27,7 +27,7 @@ bool GraphColoringUtils::colorStack(const Graph<int>& graph, stack<int>& colorin
         }
 
         if (assignedColor == -1) {
-            errors.push_back("Critical Error: No color available for web " + to_string(id));
+            errors.push_back("No register available for web " + to_string(id));
             return false;
         }
 

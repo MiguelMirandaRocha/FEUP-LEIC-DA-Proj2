@@ -33,9 +33,9 @@ private:
     bool registersLoaded_ = false;
     bool allocationAttempted_ = false;
     bool allocationSucceeded_ = false;
-    int lastK_ = 0;
-    int lastAlgoParam_ = -1;
-    std::string lastAlgo_;
+    int registerCount_ = 0;
+    int algorithmParameter_ = -1;
+    std::string algorithm_;
 };
 
 #endif

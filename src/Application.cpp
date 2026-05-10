@@ -31,12 +31,14 @@ void Application::loadLiveRanges(const string &path) {
 
 void Application::loadRegisters(const string &path) {
     errors_.clear();
-    int K; string algo; int algoParam;
-    RegistersParser::parse(path, K, algo, algoParam, errors_);
+    int parsedRegisterCount;
+    string parsedAlgorithm;
+    int parsedAlgorithmParameter;
+    RegistersParser::parse(path, parsedRegisterCount, parsedAlgorithm, parsedAlgorithmParameter, errors_);
     if (!errors_.empty()) { return; }
-    lastK_ = K;
-    lastAlgo_ = algo;
-    lastAlgoParam_ = algoParam;
+    registerCount_ = parsedRegisterCount;
+    algorithm_ = parsedAlgorithm;
+    algorithmParameter_ = parsedAlgorithmParameter;
     registersLoaded_ = true;
     allocationAttempted_ = false;
     allocationSucceeded_ = false;
@@ -53,25 +55,25 @@ void Application::runAllocation() {
     Graph<int> graph = InterferenceBuilder::build(webs_);
     map<int, int> allocation;
 
-    if (lastAlgo_ == "basic") {
-        allocationSucceeded_ = BasicGraphColoring::basicColoring(graph, lastK_, allocation, errors_);
-    } else if (lastAlgo_ == "spilling") {
-        if (lastAlgoParam_ < 0) {
+    if (algorithm_ == "basic") {
+        allocationSucceeded_ = BasicGraphColoring::basicColoring(graph, registerCount_, allocation, errors_);
+    } else if (algorithm_ == "spilling") {
+        if (algorithmParameter_ < 0) {
             errors_.push_back("Error: spilling requires a numeric parameter.");
         } else {
             set<int> spilled;
-            allocationSucceeded_ = SpillingGraphColoring::colorWithSpilling(graph, lastK_, lastAlgoParam_, allocation, spilled, errors_);
+            allocationSucceeded_ = SpillingGraphColoring::colorWithSpilling(graph, registerCount_, algorithmParameter_, allocation, spilled, errors_);
         }
-    } else if (lastAlgo_ == "splitting") {
-        if (lastAlgoParam_ < 0) {
+    } else if (algorithm_ == "splitting") {
+        if (algorithmParameter_ < 0) {
             errors_.push_back("Error: splitting requires a numeric parameter.");
         } else {
-            allocationSucceeded_ = SplittingGraphColoring::colorWithSplitting(webs_, lastK_, lastAlgoParam_, allocation, errors_);
+            allocationSucceeded_ = SplittingGraphColoring::colorWithSplitting(webs_, registerCount_, algorithmParameter_, allocation, errors_);
         }
-    } else if (lastAlgo_ == "free") {
-        allocationSucceeded_ = FreeGraphColoring::color(graph, lastK_, allocation, errors_);
+    } else if (algorithm_ == "free") {
+        allocationSucceeded_ = FreeGraphColoring::color(graph, registerCount_, allocation, errors_);
     } else {
-        errors_.push_back("Error: unknown algorithm '" + lastAlgo_ + "'.");
+        errors_.push_back("Error: unknown algorithm '" + algorithm_ + "'.");
     }
 
     if (allocationSucceeded_) {

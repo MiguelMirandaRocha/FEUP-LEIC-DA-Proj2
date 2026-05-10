@@ -23,7 +23,7 @@
 *.dll
 *.so.*
 
-CLAUDE.md
+.DS_Store
 
 # Fortran module files
 *.mod
@@ -45,7 +45,7 @@ build/
 Build/
 build-*/
 
-# CMake generated files
+# CMake files
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
@@ -68,3 +68,5 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+output_*.txt
+allocation*.txt

@@ -5,9 +5,13 @@
 #include "RegistersParser.h"
 #include "InterferenceBuilder.h"
 #include "BasicGraphColoring.h"
+#include "FreeGraphColoring.h"
 #include "OutputWriter.h"
+#include "SpillingGraphColoring.h"
+#include "SplittingGraphColoring.h"
 #include <iostream>
 #include <map>
+#include <set>
 
 using namespace std;
 
@@ -32,6 +36,7 @@ void Application::loadRegisters(const string &path) {
     if (!errors_.empty()) { return; }
     lastK_ = K;
     lastAlgo_ = algo;
+    lastAlgoParam_ = algoParam;
     registersLoaded_ = true;
     allocationAttempted_ = false;
     allocationSucceeded_ = false;
@@ -45,14 +50,29 @@ void Application::runAllocation() {
         web.color = -1;
     }
 
-    if (lastAlgo_ != "basic") {
-        cout << "Algorithm '" << lastAlgo_ << "' is not yet implemented.\n";
-        return;
-    }
-
     Graph<int> graph = InterferenceBuilder::build(webs_);
     map<int, int> allocation;
-    allocationSucceeded_ = BasicGraphColoring::basicColoring(graph, lastK_, allocation, errors_);
+
+    if (lastAlgo_ == "basic") {
+        allocationSucceeded_ = BasicGraphColoring::basicColoring(graph, lastK_, allocation, errors_);
+    } else if (lastAlgo_ == "spilling") {
+        if (lastAlgoParam_ < 0) {
+            errors_.push_back("Error: spilling requires a numeric parameter.");
+        } else {
+            set<int> spilled;
+            allocationSucceeded_ = SpillingGraphColoring::colorWithSpilling(graph, lastK_, lastAlgoParam_, allocation, spilled, errors_);
+        }
+    } else if (lastAlgo_ == "splitting") {
+        if (lastAlgoParam_ < 0) {
+            errors_.push_back("Error: splitting requires a numeric parameter.");
+        } else {
+            allocationSucceeded_ = SplittingGraphColoring::colorWithSplitting(webs_, lastK_, lastAlgoParam_, allocation, errors_);
+        }
+    } else if (lastAlgo_ == "free") {
+        allocationSucceeded_ = FreeGraphColoring::color(graph, lastK_, allocation, errors_);
+    } else {
+        errors_.push_back("Error: unknown algorithm '" + lastAlgo_ + "'.");
+    }
 
     if (allocationSucceeded_) {
         for (auto &web : webs_) {

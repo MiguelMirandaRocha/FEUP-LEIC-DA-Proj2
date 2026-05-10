@@ -34,6 +34,7 @@ private:
     bool allocationAttempted_ = false;
     bool allocationSucceeded_ = false;
     int lastK_ = 0;
+    int lastAlgoParam_ = -1;
     std::string lastAlgo_;
 };
 

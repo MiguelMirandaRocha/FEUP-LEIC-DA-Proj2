@@ -12,8 +12,11 @@ add_executable(myProg
     src/RegistersParser.cpp
     src/CommandLineInterface.cpp
     src/BasicGraphColoring.cpp
+    src/FreeGraphColoring.cpp
     src/GraphColoringUtils.cpp
     src/OutputWriter.cpp
+    src/SpillingGraphColoring.cpp
+    src/SplittingGraphColoring.cpp
     src/StringUtils.cpp
 )
 target_include_directories(myProg PRIVATE include)
@@ -26,8 +29,11 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/test_parser.cpp")
         src/WebBuilder.cpp
         src/InterferenceBuilder.cpp
         src/BasicGraphColoring.cpp
+        src/FreeGraphColoring.cpp
         src/GraphColoringUtils.cpp
         src/OutputWriter.cpp
+        src/SpillingGraphColoring.cpp
+        src/SplittingGraphColoring.cpp
         src/StringUtils.cpp
     )
     target_include_directories(test_parser PRIVATE include)

@@ -20,6 +20,8 @@ public:
 
     bool rangesLoaded() const { return rangesLoaded_; }
     bool registersLoaded() const { return registersLoaded_; }
+    bool allocationAttempted() const { return allocationAttempted_; }
+    bool allocationSucceeded() const { return allocationSucceeded_; }
 
     const std::vector<Web>& webs() const { return webs_; }
     const std::vector<std::string>& errors() const { return errors_; }
@@ -29,6 +31,8 @@ private:
     std::vector<std::string> errors_;
     bool rangesLoaded_ = false;
     bool registersLoaded_ = false;
+    bool allocationAttempted_ = false;
+    bool allocationSucceeded_ = false;
     int lastK_ = 0;
     std::string lastAlgo_;
 };

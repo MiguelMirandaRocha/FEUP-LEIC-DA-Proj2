@@ -51,7 +51,10 @@ void CommandLineInterface::printWebs(const vector<Web> &webs) {
     cout << "\n-- Webs (" << webs.size() << ") --\n";
     for (const auto &w : webs) {
         cout << "  Web " << w.id << " [" << w.varName << "] "
-                  << "degree=" << w.degree << "  ranges: ";
+                  << "degree=" << w.degree << " color=";
+        if (w.color == -1) cout << "unassigned";
+        else               cout << "r" << w.color;
+        cout << "  ranges: ";
         for (const auto &r : w.ranges) {
             cout << r.start << "+";
             for (int m : r.midpoints) cout << "," << m;

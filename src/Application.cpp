@@ -20,6 +20,8 @@ void Application::loadLiveRanges(const string &path) {
     if (!errors_.empty()) { return; }
     webs_ = WebBuilder::build(fragments);
     rangesLoaded_ = true;
+    allocationAttempted_ = false;
+    allocationSucceeded_ = false;
 }
 
 void Application::loadRegisters(const string &path) {
@@ -30,19 +32,38 @@ void Application::loadRegisters(const string &path) {
     lastK_ = K;
     lastAlgo_ = algo;
     registersLoaded_ = true;
+    allocationAttempted_ = false;
+    allocationSucceeded_ = false;
 }
 
 void Application::runAllocation() {
+    errors_.clear();
+    allocationAttempted_ = true;
+    allocationSucceeded_ = false;
+    for (auto &web : webs_) {
+        web.color = -1;
+    }
+
     if (lastAlgo_ != "basic") {
         cout << "Algorithm '" << lastAlgo_ << "' is not yet implemented.\n";
         return;
     }
+
     Graph<int> graph = InterferenceBuilder::build(webs_);
     map<int, int> allocation;
-    vector<string> errors;
-    bool ok = BasicGraphColoring::basicColoring(graph, lastK_, allocation, errors);
-    cout << "Allocation: " << (ok ? "success" : "failed") << "\n";
-    CommandLineInterface::printErrors(errors);
+    allocationSucceeded_ = BasicGraphColoring::basicColoring(graph, lastK_, allocation, errors_);
+
+    if (allocationSucceeded_) {
+        for (auto &web : webs_) {
+            auto it = allocation.find(web.id);
+            if (it != allocation.end()) {
+                web.color = it->second;
+            }
+        }
+    }
+
+    cout << "Allocation: " << (allocationSucceeded_ ? "success" : "failed") << "\n";
+    CommandLineInterface::printErrors(errors_);
 }
 
 bool Application::exportResults(const string &) const {

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.13)
 project(RegisterAllocator)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -26,11 +26,3 @@ add_executable(myProg
     ${PROJECT_SOURCES}
 )
 target_include_directories(myProg PRIVATE include)
-
-if(EXISTS "${CMAKE_SOURCE_DIR}/test_parser.cpp")
-    add_executable(test_parser
-        test_parser.cpp
-        ${PROJECT_SOURCES}
-    )
-    target_include_directories(test_parser PRIVATE include)
-endif()

@@ -1,5 +1,5 @@
-#include "BasicGraphColoring.h"
-#include "GraphColoringUtils.h"
+#include "coloring/BasicGraphColoring.h"
+#include "coloring/GraphColoringUtils.h"
 #include <unordered_set>
 #include <stack>
 

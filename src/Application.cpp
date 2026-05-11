@@ -1,9 +1,9 @@
 #include "Application.h"
 #include "AllocationService.h"
 #include "CommandLineInterface.h"
-#include "LiveRangeParser.h"
+#include "parsing/LiveRangeParser.h"
 #include "WebBuilder.h"
-#include "RegistersParser.h"
+#include "parsing/RegistersParser.h"
 #include "OutputWriter.h"
 #include <filesystem>
 #include <iostream>
@@ -106,7 +106,7 @@ void Application::run() {
         case 1: {
             string path;
             do {
-                cout << "Example: datasets/provided/ranges/ranges1.txt\n";
+                cout << "Example: ../datasets/provided/ranges/ranges1.txt\n";
                 path = CommandLineInterface::readString("Ranges file path: ");
                 loadLiveRanges(path);
                 CommandLineInterface::printErrors(errors_);
@@ -118,7 +118,7 @@ void Application::run() {
         case 2: {
             string path;
             do {
-                cout << "Example: datasets/provided/registers/registers2.txt\n";
+                cout << "Example: ../datasets/provided/registers/registers2.txt\n";
                 path = CommandLineInterface::readString("Registers file path: ");
                 loadRegisters(path);
                 CommandLineInterface::printErrors(errors_);

@@ -7,80 +7,83 @@
 
 #define INF std::numeric_limits<double>::max()
 
-/**
- * @brief Generic graph class.
- *
- * This graph is based on the class provided in the course materials.
- * In this project it is used mainly to represent the flow network
- * for the reviewer assignment problem.
- */
+/// @brief Generic graph class from course materials. Used here as the interference graph for register allocation.
 template <class T>
 class Graph {
 public:
+    /// @brief Destroys the graph, freeing all vertices, edges, and Floyd-Warshall matrices.
     ~Graph();
 
-    /*
-    * Auxiliary function to find a vertex with a given the content.
-    */
+    /// @brief Finds and returns the vertex with the given info, or nullptr if not found.
+    /// @param in Vertex info to search for.
+    /// @return Pointer to the vertex, or nullptr.
     Vertex<T> *findVertex(const T &in) const;
 
-    /*
-     *  Adds a vertex with a given content or info (in) to a graph (this).
-     *  Returns true if successful, and false if a vertex with that content already exists.
-     */
+    /// @brief Adds a vertex with the given info.
+    /// @param in Info to store in the new vertex.
+    /// @return False if a vertex with that info already exists.
     bool addVertex(const T &in);
 
+    /// @brief Removes the vertex with the given info and all its incident edges.
+    /// @param in Info of the vertex to remove.
+    /// @return False if no such vertex exists.
     bool removeVertex(const T &in);
 
-    /*
-     * Adds an edge to a graph (this), given the contents of the source and
-     * destination vertices and the edge weight (w).
-     * Returns true if successful, and false if the source or destination vertex does not exist.
-     */
+    /// @brief Adds a directed edge from sourc to dest with weight w.
+    /// @param sourc Source vertex info.
+    /// @param dest Destination vertex info.
+    /// @param w Edge weight.
+    /// @return False if either vertex does not exist.
     bool addEdge(const T &sourc, const T &dest, double w);
 
+    /// @brief Removes the directed edge from source to dest.
+    /// @param source Source vertex info.
+    /// @param dest Destination vertex info.
+    /// @return False if the edge does not exist.
     bool removeEdge(const T &source, const T &dest);
 
+    /// @brief Adds two opposite directed edges with the same weight (undirected edge).
+    /// @param sourc First vertex info.
+    /// @param dest Second vertex info.
+    /// @param w Edge weight.
+    /// @return False if either vertex does not exist.
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
-    /**
-     * @brief Adds a forward edge and its reverse edge for flow problems.
-     *
-     * This method is used in the residual graph needed by max-flow.
-     * The forward edge gets the given capacity and the reverse edge
-     * starts with capacity 0.
-     *
-     * @param sourc Source vertex info.
-     * @param dest Destination vertex info.
-     * @param capacity Capacity of the forward edge.
-     * @return true if the edge pair was added, false otherwise.
-     */
+    /// @brief Adds a forward edge and a reverse residual edge (capacity 0).
+    /// @param sourc Source vertex info.
+    /// @param dest Destination vertex info.
+    /// @param capacity Capacity of the forward edge.
+    /// @return False if either vertex does not exist.
     bool addResidualEdge(const T &sourc, const T &dest, double capacity);
 
+    /// @return Number of vertices in the graph.
     int getNumVertex() const;
 
+    /// @return Vector of all vertex pointers.
     std::vector<Vertex<T> *> getVertexSet() const;
 
 protected:
-    std::vector<Vertex<T> *> vertexSet;    // vertex set
+    std::vector<Vertex<T> *> vertexSet;    ///< Vertex set.
 
-    double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
-    int **pathMatrix = nullptr;       // path matrix for Floyd-Warshall
+    double ** distMatrix = nullptr;   ///< Distance matrix for Floyd-Warshall.
+    int **pathMatrix = nullptr;       ///< Path matrix for Floyd-Warshall.
 
-    /*
-     * Finds the index of the vertex with a given content.
-     */
+    /// @brief Returns the index of the vertex with the given info, or -1 if not found.
+    /// @param in Vertex info to search for.
+    /// @return Index in vertexSet, or -1.
     int findVertexIdx(const T &in) const;
-    /**
-    * Auxiliary function to set the "path" field to make a spanning tree.
-    */
 
 };
 
+/// @brief Frees a 2D int matrix allocated on the heap.
+/// @param m Pointer to the matrix.
+/// @param n Number of rows.
 void deleteMatrix(int **m, int n);
-void deleteMatrix(double **m, int n);
 
-/********************** Graph  ****************************/
+/// @brief Frees a 2D double matrix allocated on the heap.
+/// @param m Pointer to the matrix.
+/// @param n Number of rows.
+void deleteMatrix(double **m, int n);
 
 template <class T>
 int Graph<T>::getNumVertex() const {
@@ -92,9 +95,6 @@ std::vector<Vertex<T> *> Graph<T>::getVertexSet() const {
     return vertexSet;
 }
 
-/*
- * Auxiliary function to find a vertex with a given content.
- */
 template <class T>
 Vertex<T> * Graph<T>::findVertex(const T &in) const {
     for (auto v : vertexSet)
@@ -103,9 +103,6 @@ Vertex<T> * Graph<T>::findVertex(const T &in) const {
     return nullptr;
 }
 
-/*
- * Finds the index of the vertex with a given content.
- */
 template <class T>
 int Graph<T>::findVertexIdx(const T &in) const {
     for (unsigned i = 0; i < vertexSet.size(); i++)
@@ -114,10 +111,6 @@ int Graph<T>::findVertexIdx(const T &in) const {
     return -1;
 }
 
-/*
- *  Adds a vertex with a given content or info (in) to a graph (this).
- *  Returns true if successful, and false if a vertex with that content already exists.
- */
 template <class T>
 bool Graph<T>::addVertex(const T &in) {
     if (findVertex(in) != nullptr)
@@ -126,11 +119,6 @@ bool Graph<T>::addVertex(const T &in) {
     return true;
 }
 
-/*
- *  Removes a vertex with a given content (in) from a graph (this), and
- *  all outgoing and incoming edges.
- *  Returns true if successful, and false if such vertex does not exist.
- */
 template <class T>
 bool Graph<T>::removeVertex(const T &in) {
     for (auto it = vertexSet.begin(); it != vertexSet.end(); it++) {
@@ -148,11 +136,6 @@ bool Graph<T>::removeVertex(const T &in) {
     return false;
 }
 
-/*
- * Adds an edge to a graph (this), given the contents of the source and
- * destination vertices and the edge weight (w).
- * Returns true if successful, and false if the source or destination vertex does not exist.
- */
 template <class T>
 bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     auto v1 = findVertex(sourc);
@@ -163,11 +146,6 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     return true;
 }
 
-/*
- * Removes an edge from a graph (this).
- * The edge is identified by the source (sourc) and destination (dest) contents.
- * Returns true if successful, and false if such edge does not exist.
- */
 template <class T>
 bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
     Vertex<T> * srcVertex = findVertex(sourc);
@@ -177,11 +155,6 @@ bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
     return srcVertex->removeEdge(dest);
 }
 
-/**
- * @brief Adds two opposite edges with the same weight.
- *
- * This is useful for undirected graphs.
- */
 template <class T>
 bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w) {
     auto v1 = findVertex(sourc);
@@ -231,13 +204,6 @@ inline void deleteMatrix(double **m, int n) {
     }
 }
 
-/**
- * @brief Graph destructor.
- *
- * First removes all outgoing edges while the vertices still exist,
- * and only then deletes the vertices themselves.
- * This avoids invalid accesses during cleanup.
- */
 template <class T>
 Graph<T>::~Graph() {
     deleteMatrix(distMatrix, vertexSet.size());

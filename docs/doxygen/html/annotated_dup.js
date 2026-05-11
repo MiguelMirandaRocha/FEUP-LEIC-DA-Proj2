@@ -1,0 +1,25 @@
+var annotated_dup =
+[
+    [ "AllocationResult", "struct_allocation_result.html", "struct_allocation_result" ],
+    [ "AllocationService", "class_allocation_service.html", null ],
+    [ "Application", "class_application.html", "class_application" ],
+    [ "BasicGraphColoring", "class_basic_graph_coloring.html", null ],
+    [ "CommandLineInterface", "class_command_line_interface.html", null ],
+    [ "Edge", "class_edge.html", "class_edge" ],
+    [ "FreeGraphColoring", "class_free_graph_coloring.html", null ],
+    [ "Graph", "class_graph.html", "class_graph" ],
+    [ "GraphColoringUtils", "class_graph_coloring_utils.html", null ],
+    [ "InterferenceBuilder", "class_interference_builder.html", null ],
+    [ "LiveRange", "struct_live_range.html", "struct_live_range" ],
+    [ "LiveRangeParser", "class_live_range_parser.html", null ],
+    [ "MutablePriorityQueue", "class_mutable_priority_queue.html", "class_mutable_priority_queue" ],
+    [ "OutputWriter", "class_output_writer.html", null ],
+    [ "RegisterConfig", "struct_register_config.html", "struct_register_config" ],
+    [ "RegistersParser", "class_registers_parser.html", null ],
+    [ "SpillingGraphColoring", "class_spilling_graph_coloring.html", null ],
+    [ "SplittingGraphColoring", "class_splitting_graph_coloring.html", null ],
+    [ "StringUtils", "class_string_utils.html", null ],
+    [ "Vertex", "class_vertex.html", "class_vertex" ],
+    [ "Web", "struct_web.html", "struct_web" ],
+    [ "WebBuilder", "class_web_builder.html", null ]
+];

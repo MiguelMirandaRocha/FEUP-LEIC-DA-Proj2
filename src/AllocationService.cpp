@@ -1,9 +1,9 @@
 #include "AllocationService.h"
-#include "BasicGraphColoring.h"
-#include "FreeGraphColoring.h"
+#include "coloring/BasicGraphColoring.h"
+#include "coloring/FreeGraphColoring.h"
 #include "InterferenceBuilder.h"
-#include "SpillingGraphColoring.h"
-#include "SplittingGraphColoring.h"
+#include "coloring/SpillingGraphColoring.h"
+#include "coloring/SplittingGraphColoring.h"
 #include <map>
 #include <set>
 
@@ -13,9 +13,28 @@ AllocationResult AllocationService::allocate(vector<Web> &webs, const RegisterCo
     vector<Web> originalWebs = webs;
     AllocationResult lastResult;
 
+    RegisterConfig basicConfig = config;
+    if (config.algorithm == AlgorithmType::Spilling) {
+        basicConfig.algorithm = AlgorithmType::Basic;
+    }
+
     for (int registerCount = 1; registerCount <= config.registerCount; ++registerCount) {
         vector<Web> candidateWebs = originalWebs;
-        AllocationResult candidateResult = allocateWithRegisterCount(candidateWebs, config, registerCount);
+        AllocationResult candidateResult = allocateWithRegisterCount(candidateWebs, basicConfig, registerCount);
+
+        if (candidateResult.success) {
+            webs = candidateWebs;
+            clearColors(webs);
+            applyRegisters(webs, candidateResult);
+            return candidateResult;
+        }
+
+        lastResult = candidateResult;
+    }
+
+    if (config.algorithm == AlgorithmType::Spilling && config.parameter >= 0) {
+        vector<Web> candidateWebs = originalWebs;
+        AllocationResult candidateResult = allocateWithRegisterCount(candidateWebs, config, config.registerCount);
 
         if (candidateResult.success) {
             webs = candidateWebs;

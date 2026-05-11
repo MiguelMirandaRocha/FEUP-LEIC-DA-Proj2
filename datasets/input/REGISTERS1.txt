@@ -1,0 +1,2 @@
+# Algorithm: basic
+# Registers: 3

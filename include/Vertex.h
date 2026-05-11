@@ -5,98 +5,94 @@
 #include "Edge.h"
 #include "MutablePriorityQueue.h"
 
-/**
- * @brief Represents a vertex in the graph.
- *
- * A vertex stores:
- * - its information
- * - outgoing edges
- * - incoming edges
- *
- * It also has auxiliary fields that are useful in graph algorithms.
- */
+/// @brief Represents a vertex in the graph. Stores info, outgoing/incoming edges, and auxiliary algorithm fields.
 template <class T>
 class Vertex {
 public:
-    /**
-     * @brief Constructs a vertex with the given information.
-     *
-     * @param in Information stored in the vertex.
-     */
+    /// @brief Constructs a vertex with the given information.
+    /// @param in Information stored in the vertex.
     Vertex(T in);
 
-    bool operator<(Vertex<T> & vertex) const; // required by MutablePriorityQueue
+    /// @brief Less-than comparison by distance value.
+    /// @note Required by MutablePriorityQueue.
+    /// @param vertex Vertex to compare against.
+    /// @return True if this vertex's dist is less than vertex's dist.
+    bool operator<(Vertex<T> & vertex) const;
 
-    /// @brief Returns the information stored in the vertex.
+    /// @return The information stored in the vertex.
     T getInfo() const;
 
-    /// @brief Returns the list of outgoing edges.
+    /// @return The list of outgoing edges.
     std::vector<Edge<T> *> getAdj() const;
 
-    /// @brief Returns whether the vertex was visited.
+    /// @return True if the vertex has been visited.
     bool isVisited() const;
 
-    /// @brief Returns whether the vertex is being processed.
+    /// @return True if the vertex is currently being processed.
     bool isProcessing() const;
 
-    /// @brief Returns the indegree of the vertex.
+    /// @return The indegree of the vertex.
     unsigned int getIndegree() const;
 
-    /// @brief Returns the current distance value.
+    /// @return The current distance value.
     double getDist() const;
 
-    /// @brief Returns the edge used to reach this vertex in a path.
+    /// @return The edge used to reach this vertex in a path, or nullptr.
     Edge<T> *getPath() const;
 
-    /// @brief Returns the list of incoming edges.
+    /// @return The list of incoming edges.
     std::vector<Edge<T> *> getIncoming() const;
 
     /// @brief Sets the information stored in the vertex.
+    /// @param info New info value.
     void setInfo(T info);
 
-    /// @brief Sets visited flag.
+    /// @brief Sets the visited flag.
+    /// @param visited New value.
     void setVisited(bool visited);
 
-    /// @brief Sets processing flag.
+    /// @brief Sets the processing flag.
+    /// @param processing New value.
     void setProcessing(bool processing);
 
-    /// @brief Returns the low value (used in some graph algorithms).
+    /// @return The low value used by SCC/Tarjan algorithms.
     int getLow() const;
 
     /// @brief Sets the low value.
+    /// @param value New low value.
     void setLow(int value);
 
-    /// @brief Returns the num value (used in some graph algorithms).
+    /// @return The num value used by SCC/Tarjan algorithms.
     int getNum() const;
 
     /// @brief Sets the num value.
+    /// @param value New num value.
     void setNum(int value);
 
-    /// @brief Sets indegree.
+    /// @brief Sets the indegree.
+    /// @param indegree New indegree value.
     void setIndegree(unsigned int indegree);
 
-    /// @brief Sets distance value.
+    /// @brief Sets the distance value.
+    /// @param dist New distance value.
     void setDist(double dist);
 
-    /// @brief Sets path edge.
+    /// @brief Sets the path edge.
+    /// @param path Edge used to reach this vertex.
     void setPath(Edge<T> *path);
 
-    /*
-     * Auxiliary function to add an outgoing edge to a vertex (this),
-     * with a given destination vertex (d) and edge weight (w).
-     */
+    /// @brief Adds an outgoing edge to dest with the given weight.
+    /// @param dest Destination vertex.
+    /// @param w Edge weight.
+    /// @return Pointer to the new edge.
     Edge<T> * addEdge(Vertex<T> *dest, double w);
 
-    /*
-     * Auxiliary function to remove an outgoing edge (with a given destination (d))
-     * from a vertex (this).
-     * Returns true if successful, and false if such edge does not exist.
-     */
+    /// @brief Removes the outgoing edge to the vertex with info in.
+    /// @param in Info of the destination vertex.
+    /// @return True if the edge was found and removed.
     bool removeEdge(T in);
 
-    /*
-     * Auxiliary function to remove an outgoing edge of a vertex.
-     */
+    /// @brief Removes all outgoing edges.
     void removeOutgoingEdges();
 
     friend class MutablePriorityQueue<Vertex>;
@@ -117,24 +113,13 @@ protected:
 
     int queueIndex = 0; ///< Used by MutablePriorityQueue
 
-    /**
-     * @brief Deletes an edge and removes it from the destination incoming list.
-     *
-     * @param edge Edge to delete.
-     */
+    /// @brief Deletes an edge and removes it from the destination's incoming list.
     void deleteEdge(Edge<T> *edge);
 };
 
-/**
- * @brief Vertex constructor implementation.
- */
 template <class T>
 Vertex<T>::Vertex(T in): info(in) {}
 
-/*
- * Auxiliary function to add an outgoing edge to a vertex (this),
- * with a given destination vertex (d) and edge weight (w).
- */
 template <class T>
 Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
     auto newEdge = new Edge<T>(this, d, w);
@@ -143,11 +128,6 @@ Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
     return newEdge;
 }
 
-/*
- * Auxiliary function to remove an outgoing edge (with a given destination (d))
- * from a vertex (this).
- * Returns true if successful, and false if such edge does not exist.
- */
 template <class T>
 bool Vertex<T>::removeEdge(T in) {
     bool removedEdge = false;
@@ -167,9 +147,6 @@ bool Vertex<T>::removeEdge(T in) {
     return removedEdge;
 }
 
-/*
- * Auxiliary function to remove an outgoing edge of a vertex.
- */
 template <class T>
 void Vertex<T>::removeOutgoingEdges() {
     auto it = adj.begin();
@@ -180,161 +157,101 @@ void Vertex<T>::removeOutgoingEdges() {
     }
 }
 
-/**
- * @brief Comparison operator used by MutablePriorityQueue.
- */
 template <class T>
 bool Vertex<T>::operator<(Vertex<T> & vertex) const {
     return this->dist < vertex.dist;
 }
 
-/**
- * @brief Returns the information stored in the vertex.
- */
 template <class T>
 T Vertex<T>::getInfo() const {
     return this->info;
 }
 
-/**
- * @brief Returns the low value.
- */
 template <class T>
 int Vertex<T>::getLow() const {
     return this->low;
 }
 
-/**
- * @brief Sets the low value.
- */
 template <class T>
 void Vertex<T>::setLow(int value) {
     this->low = value;
 }
 
-/**
- * @brief Returns the num value.
- */
 template <class T>
 int Vertex<T>::getNum() const {
     return this->num;
 }
 
-/**
- * @brief Sets the num value.
- */
 template <class T>
 void Vertex<T>::setNum(int value) {
     this->num = value;
 }
 
-/**
- * @brief Returns outgoing edges.
- */
 template <class T>
 std::vector<Edge<T>*> Vertex<T>::getAdj() const {
     return this->adj;
 }
 
-/**
- * @brief Returns visited flag.
- */
 template <class T>
 bool Vertex<T>::isVisited() const {
     return this->visited;
 }
 
-/**
- * @brief Returns processing flag.
- */
 template <class T>
 bool Vertex<T>::isProcessing() const {
     return this->processing;
 }
 
-/**
- * @brief Returns indegree.
- */
 template <class T>
 unsigned int Vertex<T>::getIndegree() const {
     return this->indegree;
 }
 
-/**
- * @brief Returns distance value.
- */
 template <class T>
 double Vertex<T>::getDist() const {
     return this->dist;
 }
 
-/**
- * @brief Returns path edge.
- */
 template <class T>
 Edge<T> *Vertex<T>::getPath() const {
     return this->path;
 }
 
-/**
- * @brief Returns incoming edges.
- */
 template <class T>
 std::vector<Edge<T> *> Vertex<T>::getIncoming() const {
     return this->incoming;
 }
 
-/**
- * @brief Sets vertex information.
- */
 template <class T>
 void Vertex<T>::setInfo(T in) {
     this->info = in;
 }
 
-/**
- * @brief Sets visited flag.
- */
 template <class T>
 void Vertex<T>::setVisited(bool visited) {
     this->visited = visited;
 }
 
-/**
- * @brief Sets processing flag.
- */
 template <class T>
 void Vertex<T>::setProcessing(bool processing) {
     this->processing = processing;
 }
 
-/**
- * @brief Sets indegree.
- */
 template <class T>
 void Vertex<T>::setIndegree(unsigned int indegree) {
     this->indegree = indegree;
 }
 
-/**
- * @brief Sets distance value.
- */
 template <class T>
 void Vertex<T>::setDist(double dist) {
     this->dist = dist;
 }
 
-/**
- * @brief Sets path edge.
- */
 template <class T>
 void Vertex<T>::setPath(Edge<T> *path) {
     this->path = path;
 }
 
-/**
- * @brief Deletes an edge and removes it from the destination incoming list.
- */
 template <class T>
 void Vertex<T>::deleteEdge(Edge<T> *edge) {
     Vertex<T> *dest = edge->getDest();

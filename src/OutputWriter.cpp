@@ -37,6 +37,8 @@ void OutputWriter::write(ostream &out, const vector<Web> &webs, const Allocation
 }
 
 void OutputWriter::writeWebs(ostream &out, const vector<Web> &webs) {
+    out << "# Total number of webs followed by the listing of the program points of each one\n";
+    out << "# program points in each web are sorted in ascending order\n";
     out << "webs: " << webs.size() << '\n';
     for (const auto &web : webs) {
         out << "web" << web.id << ": " << formatWeb(web) << '\n';
@@ -51,6 +53,7 @@ void OutputWriter::writeAllocation(ostream &out, const vector<Web> &webs, const 
         }
     }
 
+    out << "# Total number of registers used, followed by assignment to webs\n";
     out << "registers: " << registersUsed.size() << '\n';
 
     vector<Web> sortedWebs = webs;

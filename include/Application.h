@@ -33,6 +33,8 @@ private:
     std::vector<std::string> errors_;
     RegisterConfig registerConfig_;
     AllocationResult allocationResult_;
+    std::string rangesPath_;
+    std::string registersPath_;
     bool rangesLoaded_ = false;
     bool registersLoaded_ = false;
     bool allocationAttempted_ = false;

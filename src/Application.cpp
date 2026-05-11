@@ -31,6 +31,7 @@ void Application::loadLiveRanges(const string &path) {
     LiveRangeParser::parse(path, fragments, errors_);
     if (!errors_.empty()) { return; }
     webs_ = WebBuilder::build(fragments);
+    rangesPath_ = path;
     rangesLoaded_ = true;
     allocationAttempted_ = false;
     allocationSucceeded_ = false;
@@ -41,6 +42,7 @@ void Application::loadRegisters(const string &path) {
     errors_.clear();
     RegistersParser::parse(path, registerConfig_, errors_);
     if (!errors_.empty()) { return; }
+    registersPath_ = path;
     registersLoaded_ = true;
     allocationAttempted_ = false;
     allocationSucceeded_ = false;
@@ -72,6 +74,7 @@ bool Application::exportResults(const string &path) const {
         return false;
     }
 
+    cout << "Results exported to " << outputPath.string() << "\n";
     return true;
 }
 
@@ -86,8 +89,14 @@ void Application::printResults() const {
 
 void Application::run() {
     while (true) {
-        CommandLineInterface::printMenu();
-        int choice = CommandLineInterface::readInt("Choice: ", 0, 5);
+        CommandLineInterface::printMenu(rangesLoaded_,
+                                        registersLoaded_,
+                                        allocationAttempted_,
+                                        allocationSucceeded_,
+                                        rangesPath_,
+                                        registersPath_,
+                                        registerConfig_);
+        int choice = CommandLineInterface::readInt("Choice: ", 0, 6);
 
         switch (choice) {
         case 0:
@@ -97,22 +106,24 @@ void Application::run() {
         case 1: {
             string path;
             do {
+                cout << "Example: datasets/provided/ranges/ranges1.txt\n";
                 path = CommandLineInterface::readString("Ranges file path: ");
                 loadLiveRanges(path);
                 CommandLineInterface::printErrors(errors_);
             } while (!errors_.empty());
-            cout << "Live ranges loaded.\n";
+            cout << "Live ranges loaded successfully.\n";
             break;
         }
 
         case 2: {
             string path;
             do {
+                cout << "Example: datasets/provided/registers/registers2.txt\n";
                 path = CommandLineInterface::readString("Registers file path: ");
                 loadRegisters(path);
                 CommandLineInterface::printErrors(errors_);
             } while (!errors_.empty());
-            cout << "Register settings loaded.\n";
+            cout << "Registers file loaded successfully.\n";
             break;
         }
 
@@ -131,7 +142,13 @@ void Application::run() {
             if (!rangesLoaded_) { cout << "Load a ranges file first.\n"; break; }
             if (!registersLoaded_) { cout << "Load a registers file first.\n"; break; }
             if (!allocationAttempted_) { runAllocation(); }
-            if (!allocationAttempted_) { break; }
+            printResults();
+            break;
+
+        case 6:
+            if (!rangesLoaded_) { cout << "Load a ranges file first.\n"; break; }
+            if (!registersLoaded_) { cout << "Load a registers file first.\n"; break; }
+            if (!allocationAttempted_) { runAllocation(); }
             exportResults(CommandLineInterface::readString("Output file path: "));
             break;
         }

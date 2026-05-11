@@ -37,7 +37,7 @@ bool SplittingGraphColoring::color(vector<Web> &webs, int numRegisters, int maxS
 
     webs = original;
     allocation.clear();
-    errors.push_back("Warning: splitting could not color the graph within the configured split limit.");
+    errors.push_back("Splitting could not color the graph within the configured split limit.");
     return false;
 }
 

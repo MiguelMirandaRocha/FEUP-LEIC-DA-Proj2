@@ -62,7 +62,7 @@ bool FreeGraphColoring::color(const Graph<int> &graph, int numRegisters, map<int
         }
 
         if (color == -1) {
-            errors.push_back("Warning: free coloring could not color the graph with the provided registers.");
+            errors.push_back("Free coloring could not color the graph with this register count.");
             allocation.clear();
             return false;
         }

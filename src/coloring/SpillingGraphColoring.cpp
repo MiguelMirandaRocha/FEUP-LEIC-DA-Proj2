@@ -39,7 +39,7 @@ bool SpillingGraphColoring::color(const Graph<int> &graph, int numRegisters, int
     }
 
     allocation.clear();
-    errors.push_back("Warning: spilling could not color the graph within the configured spill limit.");
+    errors.push_back("Spilling could not color the graph within the configured spill limit.");
     return false;
 }
 

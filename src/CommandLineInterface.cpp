@@ -42,9 +42,9 @@ void CommandLineInterface::printMenu() {
 
 void CommandLineInterface::printErrors(const vector<string> &errors) {
     if (errors.empty()) return;
-    cout << "Warnings (" << errors.size() << "):\n";
+    cout << "Messages (" << errors.size() << "):\n";
     for (const auto &e : errors)
-        cout << "  ! " << e << "\n";
+        cout << "  - " << e << "\n";
 }
 
 void CommandLineInterface::printWebs(const vector<Web> &webs) {

@@ -13,7 +13,7 @@ void LiveRangeParser::extractRangesFromTokens(const vector<string> &tokens, int 
         try {
             if (suffix == '+') {
                 if (fragment.start != -1)
-                    errors.push_back("Line " + to_string(lineNo) + ": multiple '+' in one entry for token '" + tok + "'");
+                    errors.push_back("Line " + to_string(lineNo) + ": more than one start marker ('+') in the same range");
                 fragment.start = stoi(tok.substr(0, tok.size() - 1));
             } 
 
@@ -25,7 +25,7 @@ void LiveRangeParser::extractRangesFromTokens(const vector<string> &tokens, int 
                 fragment.midpoints.push_back(stoi(tok));
             }
         } catch (...) {
-            errors.push_back("Line " + to_string(lineNo) + ": invalid number format '" + tok + "'");
+            errors.push_back("Line " + to_string(lineNo) + ": invalid program point '" + tok + "'");
         }
     }
 
@@ -41,18 +41,18 @@ void LiveRangeParser::parseLine(const string &line, int lineNo, map<string, vect
 
     string varName, pointsStr;
     if (!StringUtils::splitAtColon(trimmedLine, varName, pointsStr)) {
-        errors.push_back("Line " + to_string(lineNo) + ": missing ':' separator");
+        errors.push_back("Line " + to_string(lineNo) + ": expected ':' between the variable name and points");
         return;
     }
 
     if (varName.empty()) {
-        errors.push_back("Line " + to_string(lineNo) + ": empty variable name");
+        errors.push_back("Line " + to_string(lineNo) + ": variable name is missing");
         return;
     }
 
     auto tokens = StringUtils::splitCSV(pointsStr);
     if (tokens.empty()) {
-        errors.push_back("Line " + to_string(lineNo) + ": no valid points found for variable '" + varName + "'");
+        errors.push_back("Line " + to_string(lineNo) + ": no live-range points found for variable '" + varName + "'");
         return;
     }
     
@@ -62,7 +62,7 @@ void LiveRangeParser::parseLine(const string &line, int lineNo, map<string, vect
 bool LiveRangeParser::parse(const string &path, map<string, vector<LiveRange>> &out, vector<string> &errors) {
     ifstream f(path);
     if (!f.is_open()) {
-        errors.push_back("Cannot open file: " + path);
+        errors.push_back("Could not open ranges file: " + path);
         return false;
     }
 
@@ -74,7 +74,7 @@ bool LiveRangeParser::parse(const string &path, map<string, vector<LiveRange>> &
     }
 
     if (out.empty()) {
-        errors.push_back("No valid live ranges found in file");
+        errors.push_back("No live ranges were found in the file");
         return false;
     }
 

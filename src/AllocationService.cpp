@@ -30,7 +30,7 @@ AllocationResult AllocationService::allocate(vector<Web> &webs, const RegisterCo
     webs = originalWebs;
     assignAllToMemory(webs, lastResult);
     lastResult.success = false;
-    lastResult.messages.push_back("Warning: assignment to the provided number of registers was not possible.");
+    lastResult.messages.push_back("Could not assign the webs with the available registers.");
     return lastResult;
 }
 
@@ -48,7 +48,7 @@ AllocationResult AllocationService::allocateWithRegisterCount(vector<Web> &webs,
 
         case AlgorithmType::Spilling:
             if (config.parameter < 0) {
-                errors.push_back("Error: spilling requires a numeric parameter.");
+                errors.push_back("Spilling needs a numeric parameter, for example: algorithm: spilling, 2");
             } else {
                 result.success = SpillingGraphColoring::color(
                     graph, registerCount, config.parameter, result.registerAssignments, result.memoryWebs, errors
@@ -58,7 +58,7 @@ AllocationResult AllocationService::allocateWithRegisterCount(vector<Web> &webs,
 
         case AlgorithmType::Splitting:
             if (config.parameter < 0) {
-                errors.push_back("Error: splitting requires a numeric parameter.");
+                errors.push_back("Splitting needs a numeric parameter, for example: algorithm: splitting, 2");
             } else {
                 result.success = SplittingGraphColoring::color(
                     webs, registerCount, config.parameter, result.registerAssignments, errors
@@ -71,7 +71,7 @@ AllocationResult AllocationService::allocateWithRegisterCount(vector<Web> &webs,
             break;
 
         default:
-            errors.push_back("Error: unknown algorithm '" + algorithmTypeName(config.algorithm) + "'.");
+            errors.push_back("Unknown allocation algorithm: " + algorithmTypeName(config.algorithm));
             break;
     }
 

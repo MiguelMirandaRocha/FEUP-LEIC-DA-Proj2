@@ -60,7 +60,7 @@ void Application::runAllocation() {
 
 bool Application::exportResults(const string &path) const {
     if (!allocationAttempted_) {
-        cerr << "Run allocation before exporting results.\n";
+        cerr << "Please run allocation before exporting results.\n";
         return false;
     }
 
@@ -68,7 +68,7 @@ bool Application::exportResults(const string &path) const {
     fs::create_directories(outputPath.parent_path());
 
     if (!OutputWriter::writeToFile(outputPath.string(), webs_, allocationResult_)) {
-        cerr << "Cannot write output file: " << outputPath.string() << "\n";
+        cerr << "Could not write output file: " << outputPath.string() << "\n";
         return false;
     }
 
@@ -77,7 +77,7 @@ bool Application::exportResults(const string &path) const {
 
 void Application::printResults() const {
     if (!allocationAttempted_) {
-        cerr << "Run allocation before printing results.\n";
+        cerr << "Please run allocation before printing results.\n";
         return;
     }
 
@@ -101,7 +101,7 @@ void Application::run() {
                 loadLiveRanges(path);
                 CommandLineInterface::printErrors(errors_);
             } while (!errors_.empty());
-            cout << "Live ranges loaded successfully.\n";
+            cout << "Live ranges loaded.\n";
             break;
         }
 
@@ -112,7 +112,7 @@ void Application::run() {
                 loadRegisters(path);
                 CommandLineInterface::printErrors(errors_);
             } while (!errors_.empty());
-            cout << "Registers file loaded successfully.\n";
+            cout << "Register settings loaded.\n";
             break;
         }
 

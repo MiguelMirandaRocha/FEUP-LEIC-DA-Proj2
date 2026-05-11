@@ -3,21 +3,39 @@
 
 #include <vector>
 
-/**
- * class T must have: (i) accessible field int queueIndex; (ii) operator< defined.
- */
-
+/// @brief Binary min-heap with O(log n) decrease-key. T must have an accessible int queueIndex field and operator< defined.
 template <class T>
 class MutablePriorityQueue {
     std::vector<T *> H;
+
+    /// @brief Restores heap order by moving element at index i upward.
+    /// @param i Index of the element to sift up.
     void heapifyUp(unsigned i);
+
+    /// @brief Restores heap order by moving element at index i downward.
+    /// @param i Index of the element to sift down.
     void heapifyDown(unsigned i);
+
+    /// @brief Places x at position i and updates x->queueIndex.
+    /// @param i Target index in the heap array.
+    /// @param x Element to place.
     inline void set(unsigned i, T * x);
 public:
     MutablePriorityQueue();
+
+    /// @brief Inserts an element into the queue.
+    /// @param x Pointer to the element to insert.
     void insert(T * x);
+
+    /// @brief Removes and returns the minimum element.
+    /// @return Pointer to the element with the smallest value.
     T * extractMin();
+
+    /// @brief Updates the position of x after its key has decreased.
+    /// @param x Pointer to the element whose key decreased.
     void decreaseKey(T * x);
+
+    /// @return True if the queue contains no elements.
     bool empty();
 };
 

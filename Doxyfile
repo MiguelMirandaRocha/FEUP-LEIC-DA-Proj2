@@ -1,0 +1,12 @@
+PROJECT_NAME           = "Register Allocator"
+PROJECT_BRIEF          = "Compiler register allocation via web interference graphs and graph coloring"
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = include src docs/mainpage.md
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.cpp *.md
+EXCLUDE_PATTERNS       = */build/*
+USE_MDFILE_AS_MAINPAGE = docs/mainpage.md
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES

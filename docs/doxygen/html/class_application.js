@@ -1,0 +1,27 @@
+var class_application =
+[
+    [ "Application", "class_application.html#afa8cc05ce6b6092be5ecdfdae44e05f8", null ],
+    [ "~Application", "class_application.html#a748bca84fefb9c12661cfaa2f623748d", null ],
+    [ "allocationAttempted", "class_application.html#abe90eb3fe74325fb10b26d88c45ed35e", null ],
+    [ "allocationSucceeded", "class_application.html#a7e5415e55dc304d4840418f58d3a0c4a", null ],
+    [ "errors", "class_application.html#aca3935953562ce882a1ba0a029cb3b6b", null ],
+    [ "exportResults", "class_application.html#a484b150769f82970a7eceef0759ef8de", null ],
+    [ "loadLiveRanges", "class_application.html#a1f7a5b0f0f020136e0bbcf6af786bec4", null ],
+    [ "loadRegisters", "class_application.html#ae78f4cc28e88181ccfb3ea24af78daa6", null ],
+    [ "printResults", "class_application.html#a1bae0c487a318868e510effd28504ef9", null ],
+    [ "rangesLoaded", "class_application.html#aa5544810d557d232e27c7cdb7e249850", null ],
+    [ "registersLoaded", "class_application.html#a81a40b5325f1e7f1e7f2e7379d58cd26", null ],
+    [ "run", "class_application.html#a68965449404743bf1add056784d6cf81", null ],
+    [ "runAllocation", "class_application.html#a93ae886e077b1be7c80aea68af99dedb", null ],
+    [ "webs", "class_application.html#a2ae5c74f38e097056bc9028813faa043", null ],
+    [ "allocationAttempted_", "class_application.html#a2b7b85acf41d61ac65413b8e227e573f", null ],
+    [ "allocationResult_", "class_application.html#a78776c415f961673f56840490a2088a3", null ],
+    [ "allocationSucceeded_", "class_application.html#a2d0e5616a59f0cd02b4309ea56d85f2a", null ],
+    [ "errors_", "class_application.html#ab56640213db760eb13f44984c416bd1c", null ],
+    [ "rangesLoaded_", "class_application.html#a0e8dfa167e098883d2c053a048ac7a39", null ],
+    [ "rangesPath_", "class_application.html#a0f71372d99a4a65d3f120a1e36557381", null ],
+    [ "registerConfig_", "class_application.html#ade82ba8ed234d247b0cbfe5bf570c92b", null ],
+    [ "registersLoaded_", "class_application.html#aac0a9b0b95876a55e42fb056cece85a2", null ],
+    [ "registersPath_", "class_application.html#ad11b301bd25ddedb9e56c55ef7d01cc0", null ],
+    [ "webs_", "class_application.html#aa0862678c72278015f6f1e76a3724d76", null ]
+];

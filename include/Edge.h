@@ -1,161 +1,94 @@
 #ifndef EDGE_H
 #define EDGE_H
 
-/**
- * @brief Forward declaration of Vertex class.
- */
 template <class T>
 class Vertex;
 
-/**
- * @brief Represents an edge in a graph.
- *
- * Each edge connects two vertices and has:
- * - a weight (used as capacity in flow problems)
- * - a flow value
- *
- * It also stores a pointer to the reverse edge,
- * which is needed for residual graphs (max-flow).
- */
+/// @brief Represents an edge in a graph from course materials. Used here as an interference edge between webs.
 template <class T>
 class Edge {
 public:
-    /**
-     * @brief Constructs an edge.
-     *
-     * @param orig Origin vertex.
-     * @param dest Destination vertex.
-     * @param w Edge weight (or capacity).
-     */
+    /// @brief Constructs an edge.
+    /// @param orig Origin vertex.
+    /// @param dest Destination vertex.
+    /// @param w Edge weight.
     Edge(Vertex<T> *orig, Vertex<T> *dest, double w);
 
-    /// @brief Returns destination vertex.
+    /// @return The destination vertex.
     Vertex<T> * getDest() const;
 
-    /// @brief Returns edge weight (capacity).
+    /// @return The edge weight.
     double getWeight() const;
 
-    /// @brief Returns whether the edge is selected (used in some algorithms).
+    /// @return True if the edge is marked as selected.
     bool isSelected() const;
 
-    /// @brief Returns origin vertex.
+    /// @return The origin vertex.
     Vertex<T> * getOrig() const;
 
-    /// @brief Returns reverse edge (used in residual graph).
+    /// @return The reverse edge, or nullptr if not set.
     Edge<T> *getReverse() const;
 
-    /// @brief Returns current flow in the edge.
+    /// @return The current flow value.
     double getFlow() const;
 
-    /// @brief Sets selected flag.
+    /// @brief Sets the selected flag.
+    /// @param selected New value for the selected flag.
     void setSelected(bool selected);
 
-    /// @brief Sets reverse edge.
+    /// @brief Sets the reverse edge.
+    /// @param reverse Pointer to the reverse edge.
     void setReverse(Edge<T> *reverse);
 
-    /// @brief Sets flow value.
+    /// @brief Sets the flow value.
+    /// @param flow New flow value.
     void setFlow(double flow);
 
-    /// @brief Sets edge weight (capacity).
+    /// @brief Sets the edge weight.
+    /// @param weight New weight value.
     void setWeight(double weight);
 
 protected:
-    Vertex<T> * dest;   ///< Destination vertex
-    double weight;      ///< Edge weight (or capacity)
-
-    bool selected = false; ///< Auxiliary flag (used in some algorithms)
-
-    Vertex<T> *orig;    ///< Origin vertex
-    Edge<T> *reverse = nullptr; ///< Reverse edge (for residual graph)
-
-    double flow;        ///< Current flow through this edge
+    Vertex<T> * dest;            ///< Destination vertex.
+    double weight;               ///< Edge weight.
+    bool selected = false;       ///< Auxiliary flag used by some algorithms.
+    Vertex<T> *orig;             ///< Origin vertex.
+    Edge<T> *reverse = nullptr;  ///< Reverse edge (residual graph support).
+    double flow;                 ///< Current flow.
 };
 
-/**
- * @brief Edge constructor implementation.
- */
 template <class T>
 Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double w)
     : orig(orig), dest(dest), weight(w), flow(0) {}
 
-/**
- * @brief Returns destination vertex.
- */
 template <class T>
-Vertex<T> * Edge<T>::getDest() const {
-    return this->dest;
-}
+Vertex<T> * Edge<T>::getDest() const { return this->dest; }
 
-/**
- * @brief Returns edge weight.
- */
 template <class T>
-double Edge<T>::getWeight() const {
-    return this->weight;
-}
+double Edge<T>::getWeight() const { return this->weight; }
 
-/**
- * @brief Returns origin vertex.
- */
 template <class T>
-Vertex<T> * Edge<T>::getOrig() const {
-    return this->orig;
-}
+Vertex<T> * Edge<T>::getOrig() const { return this->orig; }
 
-/**
- * @brief Returns reverse edge.
- */
 template <class T>
-Edge<T> *Edge<T>::getReverse() const {
-    return this->reverse;
-}
+Edge<T> *Edge<T>::getReverse() const { return this->reverse; }
 
-/**
- * @brief Returns whether edge is selected.
- */
 template <class T>
-bool Edge<T>::isSelected() const {
-    return this->selected;
-}
+bool Edge<T>::isSelected() const { return this->selected; }
 
-/**
- * @brief Returns current flow.
- */
 template <class T>
-double Edge<T>::getFlow() const {
-    return flow;
-}
+double Edge<T>::getFlow() const { return flow; }
 
-/**
- * @brief Sets selected flag.
- */
 template <class T>
-void Edge<T>::setSelected(bool selected) {
-    this->selected = selected;
-}
+void Edge<T>::setSelected(bool selected) { this->selected = selected; }
 
-/**
- * @brief Sets edge weight.
- */
 template <class T>
-void Edge<T>::setWeight(double weight) {
-    this->weight = weight;
-}
+void Edge<T>::setWeight(double weight) { this->weight = weight; }
 
-/**
- * @brief Sets reverse edge.
- */
 template <class T>
-void Edge<T>::setReverse(Edge<T> *reverse) {
-    this->reverse = reverse;
-}
+void Edge<T>::setReverse(Edge<T> *reverse) { this->reverse = reverse; }
 
-/**
- * @brief Sets flow value.
- */
 template <class T>
-void Edge<T>::setFlow(double flow) {
-    this->flow = flow;
-}
+void Edge<T>::setFlow(double flow) { this->flow = flow; }
 
 #endif

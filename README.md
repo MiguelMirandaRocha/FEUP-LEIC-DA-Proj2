@@ -29,3 +29,14 @@ Batch mode:
 ```
 
 If no output file is given, results are printed to standard output. If the output argument is only a filename (no directory), the file is written under `datasets/output/`.
+
+## Documentation
+
+For the full API reference, open the docs in a browser:
+
+```bash
+# macOS
+open docs/doxygen/html/index.html
+# Linux
+xdg-open docs/doxygen/html/index.html
+```

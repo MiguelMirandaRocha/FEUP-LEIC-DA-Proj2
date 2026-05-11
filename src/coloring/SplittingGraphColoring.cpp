@@ -1,7 +1,6 @@
 #include "coloring/SplittingGraphColoring.h"
 #include "coloring/BasicGraphColoring.h"
 #include "InterferenceBuilder.h"
-#include <algorithm>
 
 using namespace std;
 

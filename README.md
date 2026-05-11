@@ -12,15 +12,41 @@ cmake -S . -B build
 cmake --build build
 ```
 
-The main executable is `build/myProg` on Linux/macOS. With some Windows generators it may be placed under `build/Debug/myProg.exe`.
-
 ## Running
 
-Interactive mode:
+Interactive mode from the project root:
 
 ```bash
 ./build/myProg
 ```
+
+On Windows, depending on how the executable was built, use:
+
+```powershell
+.\build\myProg.exe
+```
+
+The interactive menu shows the currently loaded ranges file, registers file, and allocation state.
+
+```text
+1. Load ranges file
+2. Load registers file
+3. View webs
+4. Run allocation
+5. Print results
+6. Export results
+0. Exit
+```
+
+Typical interactive flow:
+
+1. Load a ranges file, for example `datasets/provided/ranges/ranges1.txt`.
+2. Load a registers file, for example `datasets/provided/registers/registers2.txt`.
+3. Optionally view the generated webs.
+4. Run allocation.
+5. Print or export the results.
+
+Paths typed in the interactive menu are relative to the directory where the program is run. If you run the executable from inside `build/`, use paths such as `../datasets/provided/ranges/ranges1.txt`.
 
 Batch mode:
 
@@ -38,6 +64,16 @@ Example:
 ```
 
 This writes `datasets/output/output_basic.txt`.
+
+PowerShell example for running all provided range files with the same register configuration:
+
+```powershell
+foreach ($r in Get-ChildItem datasets/provided/ranges/*.txt) {
+    .\build\myProg.exe -b $r.FullName datasets/provided/registers/registers2.txt "$($r.BaseName)_out.txt"
+}
+```
+
+This writes files such as `datasets/output/ranges1_out.txt`, `datasets/output/ranges2_out.txt`, and so on.
 
 ## Input
 

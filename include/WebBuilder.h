@@ -10,9 +10,6 @@
 class WebBuilder {
 public:
     static std::vector<Web> build(const std::map<std::string, std::vector<LiveRange>> &rangesByVariable);
-
-private:
-    static std::set<int> getAllPoints(const LiveRange &range);
 };
 
 #endif

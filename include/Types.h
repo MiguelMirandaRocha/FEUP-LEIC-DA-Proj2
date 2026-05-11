@@ -1,6 +1,7 @@
 #ifndef TYPES_H
 #define TYPES_H
 
+#include <set>
 #include <string>
 #include <vector>
 
@@ -15,9 +16,15 @@ struct Web {
     std::string varName;
     std::vector<LiveRange> ranges;
     int degree = 0;
-    
-    // -1=unassigned, else =register index
-    int color  = -1; 
+    int color  = -1;
 };
+
+inline std::set<int> livePoints(const LiveRange &range) {
+    std::set<int> pts;
+    if (range.start != -1) pts.insert(range.start);
+    for (int e : range.ends) pts.insert(e);
+    for (int m : range.midpoints) pts.insert(m);
+    return pts;
+}
 
 #endif

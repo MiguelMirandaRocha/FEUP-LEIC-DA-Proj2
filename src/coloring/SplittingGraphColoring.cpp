@@ -42,21 +42,24 @@ bool SplittingGraphColoring::color(vector<Web> &webs, int numRegisters, int maxS
 }
 
 bool SplittingGraphColoring::splitHighestDegreeWeb(vector<Web> &webs) {
-    auto best = max_element(webs.begin(), webs.end(), [](const Web &a, const Web &b) {
-        bool aSplittable = a.ranges.size() > 1;
-        bool bSplittable = b.ranges.size() > 1;
-        if (aSplittable != bSplittable) return !aSplittable;
-        if (a.degree != b.degree) return a.degree < b.degree;
-        return a.id > b.id;
-    });
-
-    if (best == webs.end() || best->ranges.size() <= 1) {
-        return false;
+    int bestIdx = -1;
+    for (int i = 0; i < (int)webs.size(); ++i) {
+        if (webs[i].ranges.size() <= 1) continue;
+        if (bestIdx == -1) {
+            bestIdx = i;
+            continue;
+        }
+        const Web &best = webs[bestIdx];
+        const Web &curr = webs[i];
+        if (curr.degree > best.degree || (curr.degree == best.degree && curr.id < best.id))
+            bestIdx = i;
     }
 
-    Web source = *best;
-    size_t insertPos = static_cast<size_t>(distance(webs.begin(), best));
-    webs.erase(best);
+    if (bestIdx == -1) return false;
+
+    Web source = webs[bestIdx];
+    size_t insertPos = (size_t)bestIdx;
+    webs.erase(webs.begin() + bestIdx);
 
     vector<Web> pieces;
     for (const auto &range : source.ranges) {

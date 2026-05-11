@@ -4,9 +4,8 @@ using namespace std;
 set<int> InterferenceBuilder::liveLineSet(const Web &web) {
     set<int> lines;
     for (const auto &range : web.ranges) {
-        if (range.start != -1) lines.insert(range.start);
-        for (int end : range.ends) lines.insert(end);
-        for (int midpoint : range.midpoints) lines.insert(midpoint);
+        auto pts = livePoints(range);
+        lines.insert(pts.begin(), pts.end());
     }
     return lines;
 }

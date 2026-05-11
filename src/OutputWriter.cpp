@@ -8,21 +8,17 @@
 using namespace std;
 
 namespace {
+enum class PointType { Start = 0, Mid = 1, End = 2 };
+
 struct ProgramPoint {
     int line;
-    char suffix;
+    PointType type;
+
+    bool operator<(const ProgramPoint &other) const {
+        if (line != other.line) return line < other.line;
+        return type < other.type;
+    }
 };
-
-int suffixRank(char suffix) {
-    if (suffix == '+') return 0;
-    if (suffix == '-') return 2;
-    return 1;
-}
-
-bool operator<(const ProgramPoint &a, const ProgramPoint &b) {
-    if (a.line != b.line) return a.line < b.line;
-    return suffixRank(a.suffix) < suffixRank(b.suffix);
-}
 }
 
 bool OutputWriter::writeToFile(const string &path, const vector<Web> &webs, const AllocationResult &result) {
@@ -78,27 +74,24 @@ string OutputWriter::formatWeb(const Web &web) {
 
     for (const auto &range : web.ranges) {
         if (range.start != -1) {
-            points.insert({range.start, '+'});
+            points.insert({range.start, PointType::Start});
         }
         for (int midpoint : range.midpoints) {
-            points.insert({midpoint, '\0'});
+            points.insert({midpoint, PointType::Mid});
         }
         for (int end : range.ends) {
-            points.insert({end, '-'});
+            points.insert({end, PointType::End});
         }
     }
 
     ostringstream out;
     bool first = true;
     for (const auto &point : points) {
-        if (!first) {
-            out << ',';
-        }
+        if (!first) out << ',';
         first = false;
         out << point.line;
-        if (point.suffix != '\0') {
-            out << point.suffix;
-        }
+        if (point.type == PointType::Start) out << '+';
+        else if (point.type == PointType::End) out << '-';
     }
 
     return out.str();

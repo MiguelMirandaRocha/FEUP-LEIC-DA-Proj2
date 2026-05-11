@@ -13,14 +13,14 @@ bool GraphColoringUtils::colorStack(const Graph<int>& graph, stack<int>& colorin
 
         for (auto edge : v->getAdj()) {
             int neighborId = edge->getDest()->getInfo();
-            if (allocation.find(neighborId) != allocation.end()) {
+            if (allocation.count(neighborId)) {
                 usedColors.insert(allocation[neighborId]);
             }
         }
 
         int assignedColor = -1;
         for (int c = 0; c < numRegisters; ++c) {
-            if (usedColors.find(c) == usedColors.end()) {
+            if (!usedColors.count(c)) {
                 assignedColor = c;
                 break;
             }

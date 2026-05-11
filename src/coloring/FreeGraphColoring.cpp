@@ -27,6 +27,7 @@ bool FreeGraphColoring::color(const Graph<int> &graph, int numRegisters, map<int
         int selected = -1;
         int bestSaturation = -1;
         int bestDegree = -1;
+        unordered_set<int> selectedColors;
 
         for (int id : uncolored) {
             unordered_set<int> adjacentColors;
@@ -42,20 +43,13 @@ bool FreeGraphColoring::color(const Graph<int> &graph, int numRegisters, map<int
                 selected = id;
                 bestSaturation = saturation;
                 bestDegree = degree[id];
-            }
-        }
-
-        unordered_set<int> usedColors;
-        for (int neighbor : neighbors[selected]) {
-            auto it = allocation.find(neighbor);
-            if (it != allocation.end()) {
-                usedColors.insert(it->second);
+                selectedColors = adjacentColors;
             }
         }
 
         int color = -1;
         for (int c = 0; c < numRegisters; ++c) {
-            if (!usedColors.count(c)) {
+            if (!selectedColors.count(c)) {
                 color = c;
                 break;
             }

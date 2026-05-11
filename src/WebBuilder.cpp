@@ -10,15 +10,6 @@ struct WebGroup {
 };
 }
 
-set<int> WebBuilder::getAllPoints(const LiveRange &range) {
-    set<int> points;
-    if (range.start != -1) points.insert(range.start);
-    for (int end : range.ends) points.insert(end);
-    for (int midpoint : range.midpoints) points.insert(midpoint);
-    return points;
-}
-
-
 vector<Web> WebBuilder::build(const map<string, vector<LiveRange>> &rangesByVariable) {
     vector<Web> allWebs;
     int nextId = 0;
@@ -27,7 +18,7 @@ vector<Web> WebBuilder::build(const map<string, vector<LiveRange>> &rangesByVari
         vector<WebGroup> webGroups;
 
         for (const auto &fragment : ranges) {
-            set<int> fragmentPoints = getAllPoints(fragment);
+            set<int> fragmentPoints = livePoints(fragment);
             vector<int> intersectingGroups;
 
             for (size_t i = 0; i < webGroups.size(); ++i) {

@@ -23,8 +23,8 @@ bool BasicGraphColoring::color(const Graph<int>& graph, int numRegisters, map<in
 
         for (auto v : graph.getVertexSet()) {
             int id = v->getInfo();
-            if (removedNodes.find(id) != removedNodes.end()) { continue; }
-            if (currentDegrees[id] >= numRegisters) { continue; }
+            if (removedNodes.count(id)) continue;
+            if (currentDegrees[id] >= numRegisters) continue;
 
             removedNodes.insert(id);
             coloringStack.push(id);
@@ -32,7 +32,7 @@ bool BasicGraphColoring::color(const Graph<int>& graph, int numRegisters, map<in
 
             for (auto edge : v->getAdj()) {
                 int neighborId = edge->getDest()->getInfo();
-                if (removedNodes.find(neighborId) == removedNodes.end()) {
+                if (!removedNodes.count(neighborId)) {
                     currentDegrees[neighborId]--;
                 }
             }

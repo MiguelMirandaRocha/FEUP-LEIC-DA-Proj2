@@ -5,13 +5,13 @@
 
 using namespace std;
 
-bool SplittingGraphColoring::colorWithSplitting(vector<Web> &webs, int numRegisters, int maxSplits,
-                                                map<int, int> &allocation, vector<string> &errors) {
+bool SplittingGraphColoring::color(vector<Web> &webs, int numRegisters, int maxSplits,
+                                   map<int, int> &allocation, vector<string> &errors) {
     Graph<int> graph = InterferenceBuilder::build(webs);
     vector<Web> original = webs;
 
     allocation.clear();
-    if (BasicGraphColoring::basicColoring(graph, numRegisters, allocation, errors)) {
+    if (BasicGraphColoring::color(graph, numRegisters, allocation, errors)) {
         return true;
     }
 
@@ -29,7 +29,7 @@ bool SplittingGraphColoring::colorWithSplitting(vector<Web> &webs, int numRegist
 
         allocation.clear();
         errors.clear();
-        if (BasicGraphColoring::basicColoring(candidateGraph, numRegisters, allocation, errors)) {
+        if (BasicGraphColoring::color(candidateGraph, numRegisters, allocation, errors)) {
             webs = candidate;
             return true;
         }

@@ -8,7 +8,7 @@
 
 class BasicGraphColoring {
 public:
-    static bool basicColoring(const Graph<int>& graph, int numRegisters, std::map<int, int>& allocation, std::vector<std::string>& errors);
+    static bool color(const Graph<int>& graph, int numRegisters, std::map<int, int>& allocation, std::vector<std::string>& errors);
 };
 
 #endif

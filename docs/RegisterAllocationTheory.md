@@ -25,6 +25,9 @@ There is one boundary exception: if one web is last used at a line where another
 
 ## Coloring
 
+`AllocationService` coordinates allocation. It receives the current webs and a `RegisterConfig`, builds the interference graph, calls the selected algorithm, and returns an `AllocationResult`.
+The register count in `RegisterConfig` is treated as an upper bound: allocation is attempted with `1, 2, ..., K` registers, and the first successful result is kept.
+
 The basic allocator follows the simplification approach described in class:
 
 1. Repeatedly remove vertices whose current degree is smaller than the available register count.
@@ -33,6 +36,8 @@ The basic allocator follows the simplification approach described in class:
 4. If no vertex can be removed during simplification, the basic algorithm fails.
 
 The alternative algorithms reuse the same correctness condition: adjacent webs cannot share a register.
+
+The final `AllocationResult` stores both register assignments and memory assignments. This is important for spilling, because an allocation can succeed even when selected webs are intentionally assigned to memory.
 
 ## Limited Register Strategies
 

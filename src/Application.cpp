@@ -1,19 +1,26 @@
 #include "Application.h"
+#include "AllocationService.h"
 #include "CommandLineInterface.h"
 #include "LiveRangeParser.h"
 #include "WebBuilder.h"
 #include "RegistersParser.h"
-#include "InterferenceBuilder.h"
-#include "BasicGraphColoring.h"
-#include "FreeGraphColoring.h"
 #include "OutputWriter.h"
-#include "SpillingGraphColoring.h"
-#include "SplittingGraphColoring.h"
+#include <filesystem>
 #include <iostream>
 #include <map>
-#include <set>
 
 using namespace std;
+namespace fs = std::filesystem;
+
+namespace {
+fs::path resolveOutputPath(const string &path) {
+    fs::path requested(path);
+    if (requested.has_parent_path()) {
+        return requested;
+    }
+    return fs::path("datasets") / "output" / requested;
+}
+}
 
 Application::Application() = default;
 Application::~Application() = default;
@@ -27,65 +34,25 @@ void Application::loadLiveRanges(const string &path) {
     rangesLoaded_ = true;
     allocationAttempted_ = false;
     allocationSucceeded_ = false;
+    allocationResult_ = AllocationResult{};
 }
 
 void Application::loadRegisters(const string &path) {
     errors_.clear();
-    int parsedRegisterCount;
-    string parsedAlgorithm;
-    int parsedAlgorithmParameter;
-    RegistersParser::parse(path, parsedRegisterCount, parsedAlgorithm, parsedAlgorithmParameter, errors_);
+    RegistersParser::parse(path, registerConfig_, errors_);
     if (!errors_.empty()) { return; }
-    registerCount_ = parsedRegisterCount;
-    algorithm_ = parsedAlgorithm;
-    algorithmParameter_ = parsedAlgorithmParameter;
     registersLoaded_ = true;
     allocationAttempted_ = false;
     allocationSucceeded_ = false;
+    allocationResult_ = AllocationResult{};
 }
 
 void Application::runAllocation() {
     errors_.clear();
     allocationAttempted_ = true;
-    allocationSucceeded_ = false;
-    for (auto &web : webs_) {
-        web.color = -1;
-    }
-
-    Graph<int> graph = InterferenceBuilder::build(webs_);
-    map<int, int> allocation;
-
-    if (algorithm_ == "basic") {
-        allocationSucceeded_ = BasicGraphColoring::basicColoring(graph, registerCount_, allocation, errors_);
-    } else if (algorithm_ == "spilling") {
-        if (algorithmParameter_ < 0) {
-            errors_.push_back("Error: spilling requires a numeric parameter.");
-        } else {
-            set<int> spilled;
-            allocationSucceeded_ = SpillingGraphColoring::colorWithSpilling(graph, registerCount_, algorithmParameter_, allocation, spilled, errors_);
-        }
-    } else if (algorithm_ == "splitting") {
-        if (algorithmParameter_ < 0) {
-            errors_.push_back("Error: splitting requires a numeric parameter.");
-        } else {
-            allocationSucceeded_ = SplittingGraphColoring::colorWithSplitting(webs_, registerCount_, algorithmParameter_, allocation, errors_);
-        }
-    } else if (algorithm_ == "free") {
-        allocationSucceeded_ = FreeGraphColoring::color(graph, registerCount_, allocation, errors_);
-    } else {
-        errors_.push_back("Error: unknown algorithm '" + algorithm_ + "'.");
-    }
-
-    if (allocationSucceeded_) {
-        for (auto &web : webs_) {
-            auto it = allocation.find(web.id);
-            if (it != allocation.end()) {
-                web.color = it->second;
-            }
-        }
-    } else {
-        errors_.push_back("Warning: assignment to the provided number of registers was not possible.");
-    }
+    allocationResult_ = AllocationService::allocate(webs_, registerConfig_);
+    allocationSucceeded_ = allocationResult_.success;
+    errors_ = allocationResult_.messages;
 
     cout << "Allocation: " << (allocationSucceeded_ ? "success" : "failed") << "\n";
     CommandLineInterface::printErrors(errors_);
@@ -97,8 +64,11 @@ bool Application::exportResults(const string &path) const {
         return false;
     }
 
-    if (!OutputWriter::writeToFile(path, webs_, allocationSucceeded_)) {
-        cerr << "Cannot write output file: " << path << "\n";
+    fs::path outputPath = resolveOutputPath(path);
+    fs::create_directories(outputPath.parent_path());
+
+    if (!OutputWriter::writeToFile(outputPath.string(), webs_, allocationResult_)) {
+        cerr << "Cannot write output file: " << outputPath.string() << "\n";
         return false;
     }
 
@@ -111,7 +81,7 @@ void Application::printResults() const {
         return;
     }
 
-    OutputWriter::write(cout, webs_, allocationSucceeded_);
+    OutputWriter::write(cout, webs_, allocationResult_);
 }
 
 void Application::run() {

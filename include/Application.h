@@ -1,6 +1,8 @@
 #ifndef APPLICATION_H
 #define APPLICATION_H
 
+#include "AllocationResult.h"
+#include "RegisterConfig.h"
 #include "Types.h"
 #include <string>
 #include <vector>
@@ -29,13 +31,12 @@ public:
 private:
     std::vector<Web> webs_;
     std::vector<std::string> errors_;
+    RegisterConfig registerConfig_;
+    AllocationResult allocationResult_;
     bool rangesLoaded_ = false;
     bool registersLoaded_ = false;
     bool allocationAttempted_ = false;
     bool allocationSucceeded_ = false;
-    int registerCount_ = 0;
-    int algorithmParameter_ = -1;
-    std::string algorithm_;
 };
 
 #endif

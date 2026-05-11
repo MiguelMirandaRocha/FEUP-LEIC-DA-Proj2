@@ -5,19 +5,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 set(PROJECT_SOURCES
+    src/AllocationService.cpp
     src/Application.cpp
-    src/BasicGraphColoring.cpp
     src/CommandLineInterface.cpp
-    src/FreeGraphColoring.cpp
-    src/GraphColoringUtils.cpp
     src/InterferenceBuilder.cpp
-    src/LiveRangeParser.cpp
     src/OutputWriter.cpp
-    src/RegistersParser.cpp
-    src/SpillingGraphColoring.cpp
-    src/SplittingGraphColoring.cpp
     src/StringUtils.cpp
     src/WebBuilder.cpp
+    src/coloring/BasicGraphColoring.cpp
+    src/coloring/FreeGraphColoring.cpp
+    src/coloring/GraphColoringUtils.cpp
+    src/coloring/SpillingGraphColoring.cpp
+    src/coloring/SplittingGraphColoring.cpp
+    src/parsing/LiveRangeParser.cpp
+    src/parsing/RegistersParser.cpp
 )
 
 add_executable(myProg

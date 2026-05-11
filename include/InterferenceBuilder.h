@@ -9,6 +9,6 @@ public:
     static Graph<int> build(std::vector<Web> &webs);
 
 private:
-    static std::set<int> liveLineSet(const Web &w);
-    static bool interferes(const Web &a, const Web &b);
+    static std::set<int> liveLineSet(const Web &web);
+    static bool interferes(const Web &left, const Web &right);
 };

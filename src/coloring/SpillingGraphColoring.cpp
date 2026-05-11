@@ -4,13 +4,13 @@
 
 using namespace std;
 
-bool SpillingGraphColoring::colorWithSpilling(const Graph<int> &graph, int numRegisters, int maxSpills,
-                                              map<int, int> &allocation, set<int> &spilled,
-                                              vector<string> &errors) {
+bool SpillingGraphColoring::color(const Graph<int> &graph, int numRegisters, int maxSpills,
+                                  map<int, int> &allocation, set<int> &spilled,
+                                  vector<string> &errors) {
     allocation.clear();
     spilled.clear();
 
-    if (BasicGraphColoring::basicColoring(graph, numRegisters, allocation, errors)) {
+    if (BasicGraphColoring::color(graph, numRegisters, allocation, errors)) {
         return true;
     }
 
@@ -33,7 +33,7 @@ bool SpillingGraphColoring::colorWithSpilling(const Graph<int> &graph, int numRe
 
         allocation.clear();
         errors.clear();
-        if (BasicGraphColoring::basicColoring(reduced, numRegisters, allocation, errors)) {
+        if (BasicGraphColoring::color(reduced, numRegisters, allocation, errors)) {
             return true;
         }
     }

@@ -3,7 +3,6 @@
 
 #include <string>
 #include <vector>
-#include <set>
 
 struct LiveRange {
     int start = -1;
@@ -19,11 +18,6 @@ struct Web {
     
     // -1=unassigned, else =register index
     int color  = -1; 
-};
-
-struct WebGroup {
-    std::vector<LiveRange> fragments;
-    std::set<int> allPoints;
 };
 
 #endif

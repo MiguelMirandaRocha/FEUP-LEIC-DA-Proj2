@@ -14,6 +14,7 @@ ranges file
 
 `LiveRangeParser` is responsible only for reading and validating the text format.
 `WebBuilder` receives parsed fragments and merges them into webs.
+Register configuration is parsed separately by `RegistersParser` into `RegisterConfig`.
 
 ## LiveRangeParser
 
@@ -43,6 +44,7 @@ This matches the assignment rule that overlapping live ranges for the same varia
 
 The builder assigns stable integer ids as webs are produced.
 These ids are used as vertex labels in the interference graph and in the final output.
+The helper grouping structure used during merging is private to `WebBuilder.cpp`; it is not part of the public model.
 
 ## Complexity
 

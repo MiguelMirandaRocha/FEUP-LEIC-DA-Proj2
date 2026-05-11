@@ -1,38 +1,38 @@
 #include "InterferenceBuilder.h"
 
 using namespace std; 
-set<int> InterferenceBuilder::liveLineSet(const Web &w) {
+set<int> InterferenceBuilder::liveLineSet(const Web &web) {
     set<int> lines;
-    for (const auto &r : w.ranges) {
-        if (r.start != -1) lines.insert(r.start);
-        for (int e : r.ends) lines.insert(e);
-        for (int m : r.midpoints) lines.insert(m);
+    for (const auto &range : web.ranges) {
+        if (range.start != -1) lines.insert(range.start);
+        for (int end : range.ends) lines.insert(end);
+        for (int midpoint : range.midpoints) lines.insert(midpoint);
     }
     return lines;
 }
 
-bool InterferenceBuilder::interferes(const Web &a, const Web &b) {
-    auto sA = liveLineSet(a);
-    auto sB = liveLineSet(b);
+bool InterferenceBuilder::interferes(const Web &left, const Web &right) {
+    auto leftLiveLines = liveLineSet(left);
+    auto rightLiveLines = liveLineSet(right);
 
-    set<int> shared;
-    for (int ln : sA)
-        if (sB.count(ln)) shared.insert(ln);
+    set<int> sharedLines;
+    for (int line : leftLiveLines)
+        if (rightLiveLines.count(line)) sharedLines.insert(line);
 
-    if (shared.empty()) return false;
+    if (sharedLines.empty()) return false;
 
-    set<int> aEnds, aStarts, bEnds, bStarts;
-    for (const auto &r : a.ranges) {
-        if (r.start != -1) aStarts.insert(r.start);
-        for (int e : r.ends) aEnds.insert(e);
+    set<int> leftEnds, leftStarts, rightEnds, rightStarts;
+    for (const auto &range : left.ranges) {
+        if (range.start != -1) leftStarts.insert(range.start);
+        for (int end : range.ends) leftEnds.insert(end);
     }
-    for (const auto &r : b.ranges) {
-        if (r.start != -1) bStarts.insert(r.start);
-        for (int e : r.ends) bEnds.insert(e);
+    for (const auto &range : right.ranges) {
+        if (range.start != -1) rightStarts.insert(range.start);
+        for (int end : range.ends) rightEnds.insert(end);
     }
 
-    for (int ln : shared) {
-        bool isHandoff = (aEnds.count(ln) && bStarts.count(ln)) || (bEnds.count(ln) && aStarts.count(ln));
+    for (int line : sharedLines) {
+        bool isHandoff = (leftEnds.count(line) && rightStarts.count(line)) || (rightEnds.count(line) && leftStarts.count(line));
         if (!isHandoff) return true;
     }
     return false;
@@ -41,8 +41,8 @@ bool InterferenceBuilder::interferes(const Web &a, const Web &b) {
 Graph<int> InterferenceBuilder::build(vector<Web> &webs) {
     Graph<int> graph;
 
-    for (const auto &w : webs)
-        graph.addVertex(w.id);
+    for (const auto &web : webs)
+        graph.addVertex(web.id);
 
     for (size_t i = 0; i < webs.size(); ++i) {
         for (size_t j = i + 1; j < webs.size(); ++j) {
@@ -53,9 +53,9 @@ Graph<int> InterferenceBuilder::build(vector<Web> &webs) {
         }
     }
 
-    for (auto &w : webs) {
-        auto v = graph.findVertex(w.id);
-        if (v) w.degree = static_cast<int>(v->getAdj().size());
+    for (auto &web : webs) {
+        auto vertex = graph.findVertex(web.id);
+        if (vertex) web.degree = static_cast<int>(vertex->getAdj().size());
     }
 
     return graph;

@@ -9,9 +9,9 @@
 
 class SpillingGraphColoring {
 public:
-    static bool colorWithSpilling(const Graph<int> &graph, int numRegisters, int maxSpills,
-                                  std::map<int, int> &allocation, std::set<int> &spilled,
-                                  std::vector<std::string> &errors);
+    static bool color(const Graph<int> &graph, int numRegisters, int maxSpills,
+                      std::map<int, int> &allocation, std::set<int> &spilled,
+                      std::vector<std::string> &errors);
 
 private:
     static Graph<int> withoutVertices(const Graph<int> &graph, const std::set<int> &excluded);

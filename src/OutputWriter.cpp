@@ -25,19 +25,19 @@ bool operator<(const ProgramPoint &a, const ProgramPoint &b) {
 }
 }
 
-bool OutputWriter::writeToFile(const string &path, const vector<Web> &webs, bool allocationSucceeded) {
+bool OutputWriter::writeToFile(const string &path, const vector<Web> &webs, const AllocationResult &result) {
     ofstream file(path);
     if (!file.is_open()) {
         return false;
     }
 
-    write(file, webs, allocationSucceeded);
+    write(file, webs, result);
     return true;
 }
 
-void OutputWriter::write(ostream &out, const vector<Web> &webs, bool allocationSucceeded) {
+void OutputWriter::write(ostream &out, const vector<Web> &webs, const AllocationResult &result) {
     writeWebs(out, webs);
-    writeAllocation(out, webs, allocationSucceeded);
+    writeAllocation(out, webs, result);
 }
 
 void OutputWriter::writeWebs(ostream &out, const vector<Web> &webs) {
@@ -47,13 +47,11 @@ void OutputWriter::writeWebs(ostream &out, const vector<Web> &webs) {
     }
 }
 
-void OutputWriter::writeAllocation(ostream &out, const vector<Web> &webs, bool allocationSucceeded) {
+void OutputWriter::writeAllocation(ostream &out, const vector<Web> &webs, const AllocationResult &result) {
     set<int> registersUsed;
-    if (allocationSucceeded) {
-        for (const auto &web : webs) {
-            if (web.color >= 0) {
-                registersUsed.insert(web.color);
-            }
+    for (const auto &[webId, color] : result.registerAssignments) {
+        if (color >= 0) {
+            registersUsed.insert(color);
         }
     }
 
@@ -66,10 +64,11 @@ void OutputWriter::writeAllocation(ostream &out, const vector<Web> &webs, bool a
     });
 
     for (const auto &web : sortedWebs) {
-        if (!allocationSucceeded || web.color < 0) {
+        auto registerIt = result.registerAssignments.find(web.id);
+        if (result.memoryWebs.count(web.id) || registerIt == result.registerAssignments.end()) {
             out << "M: web" << web.id << '\n';
         } else {
-            out << "r" << web.color << ": web" << web.id << '\n';
+            out << "r" << registerIt->second << ": web" << web.id << '\n';
         }
     }
 }

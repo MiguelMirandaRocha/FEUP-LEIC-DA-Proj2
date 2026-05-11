@@ -5,7 +5,7 @@
 
 using namespace std;
 
-bool BasicGraphColoring::basicColoring(const Graph<int>& graph, int numRegisters, map<int, int>& allocation, vector<string>& errors) {
+bool BasicGraphColoring::color(const Graph<int>& graph, int numRegisters, map<int, int>& allocation, vector<string>& errors) {
     allocation.clear();
     int numNodes = graph.getNumVertex();
     if (numNodes == 0) { return true; }

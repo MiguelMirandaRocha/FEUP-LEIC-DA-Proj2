@@ -1,4 +1,4 @@
-# Description of datasets for the basic algorithm
+# Provided datasets for the basic algorithm
 
 | Range         | Registers        | Ideal allocation | Allocation        |
 | ------------- | ---------------- | ---------------- | ----------------- |
@@ -9,9 +9,20 @@
 | `ranges5.txt` | `registers1.txt` | 1 register       | `allocation5.txt` |
 | `ranges6.txt` | `registers3.txt` | 3 registers      | `allocation6.txt` |
 
-## Output
+## Output location
 
-The `output` folder contains the solutions produced by the implemented algorithm for each input instance.
+Generated allocation files should be written to `datasets/output/`.
+For example:
+
+```bash
+./build/myProg -b datasets/provided/ranges/ranges1.txt datasets/provided/registers/registers2.txt output_basic.txt
+```
+
+writes:
+
+```text
+datasets/output/output_basic.txt
+```
 
 It is important to note that:
 - The naming of webs in the output files can differ from the ones in your implementation.

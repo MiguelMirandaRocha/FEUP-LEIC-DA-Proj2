@@ -1,0 +1,872 @@
+Register Allocator — Full Algorithm Test Matrix
+Generated: Mon May 11 15:32:34 WEST 2026
+Algorithms tested: basic, spilling (param=5), splitting (param=5), free
+Each LR file tested at: (required − 1) registers and required registers
+================================================================
+
+┌── LR1  (min registers via basic = 3) ──
+  basic         2 regs (below req):    failed   registers_used=0  memory_webs=5
+  basic         3 regs (required):      success  registers_used=3  memory_webs=0
+  spilling      2 regs (below req):    success  registers_used=2  memory_webs=1
+  spilling      3 regs (required):      success  registers_used=3  memory_webs=0
+  splitting     2 regs (below req):    failed   registers_used=0  memory_webs=5
+  splitting     3 regs (required):      success  registers_used=3  memory_webs=0
+  free          2 regs (below req):    failed   registers_used=0  memory_webs=5
+  free          3 regs (required):      success  registers_used=3  memory_webs=0
+
+  -- Full output for LR1 --
+
+  [basic @ 3 regs]
+    Allocation: success
+    webs: 5
+    web0: 4+,5-
+    web1: 5+,6-
+    web2: 1+,2,3,4-
+    web3: 2+,3,4-
+    web4: 3+,4,5-
+    registers: 3
+    r0: web1
+    r0: web4
+    r1: web0
+    r1: web3
+    r2: web2
+
+  [spilling @ 3 regs]
+    Allocation: success
+    webs: 5
+    web0: 4+,5-
+    web1: 5+,6-
+    web2: 1+,2,3,4-
+    web3: 2+,3,4-
+    web4: 3+,4,5-
+    registers: 3
+    r0: web1
+    r0: web4
+    r1: web0
+    r1: web3
+    r2: web2
+
+  [splitting @ 3 regs]
+    Allocation: success
+    webs: 5
+    web0: 4+,5-
+    web1: 5+,6-
+    web2: 1+,2,3,4-
+    web3: 2+,3,4-
+    web4: 3+,4,5-
+    registers: 3
+    r0: web1
+    r0: web4
+    r1: web0
+    r1: web3
+    r2: web2
+
+  [free @ 3 regs]
+    Allocation: success
+    webs: 5
+    web0: 4+,5-
+    web1: 5+,6-
+    web2: 1+,2,3,4-
+    web3: 2+,3,4-
+    web4: 3+,4,5-
+    registers: 3
+    r0: web1
+    r0: web4
+    r1: web0
+    r1: web2
+    r2: web3
+
+┌── LR2  (min registers via basic = 1) ──
+  basic         1 regs (required):      success  registers_used=1  memory_webs=0
+  spilling      1 regs (required):      success  registers_used=1  memory_webs=0
+  splitting     1 regs (required):      success  registers_used=1  memory_webs=0
+  free          1 regs (required):      success  registers_used=1  memory_webs=0
+
+  -- Full output for LR2 --
+
+  [basic @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+
+  [spilling @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+
+  [splitting @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+
+  [free @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+
+┌── LR3  (min registers via basic = 2) ──
+  basic         1 regs (below req):    failed   registers_used=0  memory_webs=2
+  basic         2 regs (required):      success  registers_used=2  memory_webs=0
+  spilling      1 regs (below req):    success  registers_used=1  memory_webs=1
+  spilling      2 regs (required):      success  registers_used=2  memory_webs=0
+  splitting     1 regs (below req):    failed   registers_used=0  memory_webs=2
+  splitting     2 regs (required):      success  registers_used=2  memory_webs=0
+  free          1 regs (below req):    failed   registers_used=0  memory_webs=2
+  free          2 regs (required):      success  registers_used=2  memory_webs=0
+
+  -- Full output for LR3 --
+
+  [basic @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+,3-
+    web1: 1+,2,3+,3-,4,5-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [spilling @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+,3-
+    web1: 1+,2,3+,3-,4,5-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [splitting @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+,3-
+    web1: 1+,2,3+,3-,4,5-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [free @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+,3-
+    web1: 1+,2,3+,3-,4,5-
+    registers: 2
+    r0: web0
+    r1: web1
+
+┌── LR4  (min registers via basic = 1) ──
+  basic         1 regs (required):      success  registers_used=1  memory_webs=0
+  spilling      1 regs (required):      success  registers_used=1  memory_webs=0
+  splitting     1 regs (required):      success  registers_used=1  memory_webs=0
+  free          1 regs (required):      success  registers_used=1  memory_webs=0
+
+  -- Full output for LR4 --
+
+  [basic @ 1 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2-
+    web1: 2+,3-
+    web2: 3+,4-
+    web3: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+    r0: web2
+    r0: web3
+
+  [spilling @ 1 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2-
+    web1: 2+,3-
+    web2: 3+,4-
+    web3: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+    r0: web2
+    r0: web3
+
+  [splitting @ 1 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2-
+    web1: 2+,3-
+    web2: 3+,4-
+    web3: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+    r0: web2
+    r0: web3
+
+  [free @ 1 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2-
+    web1: 2+,3-
+    web2: 3+,4-
+    web3: 4+,5,6-
+    registers: 1
+    r0: web0
+    r0: web1
+    r0: web2
+    r0: web3
+
+┌── LR5  (min registers via basic = 2) ──
+  basic         1 regs (below req):    failed   registers_used=0  memory_webs=2
+  basic         2 regs (required):      success  registers_used=2  memory_webs=0
+  spilling      1 regs (below req):    success  registers_used=1  memory_webs=1
+  spilling      2 regs (required):      success  registers_used=2  memory_webs=0
+  splitting     1 regs (below req):    failed   registers_used=0  memory_webs=2
+  splitting     2 regs (required):      success  registers_used=2  memory_webs=0
+  free          1 regs (below req):    failed   registers_used=0  memory_webs=2
+  free          2 regs (required):      success  registers_used=2  memory_webs=0
+
+  -- Full output for LR5 --
+
+  [basic @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3+,3-,4,5-
+    web1: 2+,3-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [spilling @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3+,3-,4,5-
+    web1: 2+,3-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [splitting @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3+,3-,4,5-
+    web1: 2+,3-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [free @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3+,3-,4,5-
+    web1: 2+,3-
+    registers: 2
+    r0: web0
+    r1: web1
+
+┌── LR6  (min registers via basic = 3) ──
+  basic         2 regs (below req):    failed   registers_used=0  memory_webs=3
+  basic         3 regs (required):      success  registers_used=3  memory_webs=0
+  spilling      2 regs (below req):    success  registers_used=2  memory_webs=1
+  spilling      3 regs (required):      success  registers_used=3  memory_webs=0
+  splitting     2 regs (below req):    failed   registers_used=0  memory_webs=3
+  splitting     3 regs (required):      success  registers_used=3  memory_webs=0
+  free          2 regs (below req):    failed   registers_used=0  memory_webs=3
+  free          3 regs (required):      success  registers_used=3  memory_webs=0
+
+  -- Full output for LR6 --
+
+  [basic @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 2+,3,3-,4,5+,5-,6
+    web1: 1+,2,3,4+,4-,5,6,7,8-
+    web2: 3+,4-
+    registers: 3
+    r0: web2
+    r1: web1
+    r2: web0
+
+  [spilling @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 2+,3,3-,4,5+,5-,6
+    web1: 1+,2,3,4+,4-,5,6,7,8-
+    web2: 3+,4-
+    registers: 3
+    r0: web2
+    r1: web1
+    r2: web0
+
+  [splitting @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 2+,3,3-,4,5+,5-,6
+    web1: 1+,2,3,4+,4-,5,6,7,8-
+    web2: 3+,4-
+    registers: 3
+    r0: web2
+    r1: web1
+    r2: web0
+
+  [free @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 2+,3,3-,4,5+,5-,6
+    web1: 1+,2,3,4+,4-,5,6,7,8-
+    web2: 3+,4-
+    registers: 3
+    r0: web0
+    r1: web1
+    r2: web2
+
+┌── LR7  (min registers via basic = 2) ──
+  basic         1 regs (below req):    failed   registers_used=0  memory_webs=4
+  basic         2 regs (required):      success  registers_used=2  memory_webs=0
+  spilling      1 regs (below req):    success  registers_used=1  memory_webs=1
+  spilling      2 regs (required):      success  registers_used=2  memory_webs=0
+  splitting     1 regs (below req):    failed   registers_used=0  memory_webs=4
+  splitting     2 regs (required):      success  registers_used=2  memory_webs=0
+  free          1 regs (below req):    failed   registers_used=0  memory_webs=4
+  free          2 regs (required):      success  registers_used=2  memory_webs=0
+
+  -- Full output for LR7 --
+
+  [basic @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5,6,7,8,9,10,11,12-
+    web1: 2+,3,4-
+    web2: 5+,6,7-
+    web3: 8+,9,10-
+    registers: 2
+    r0: web0
+    r1: web1
+    r1: web2
+    r1: web3
+
+  [spilling @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5,6,7,8,9,10,11,12-
+    web1: 2+,3,4-
+    web2: 5+,6,7-
+    web3: 8+,9,10-
+    registers: 2
+    r0: web0
+    r1: web1
+    r1: web2
+    r1: web3
+
+  [splitting @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5,6,7,8,9,10,11,12-
+    web1: 2+,3,4-
+    web2: 5+,6,7-
+    web3: 8+,9,10-
+    registers: 2
+    r0: web0
+    r1: web1
+    r1: web2
+    r1: web3
+
+  [free @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5,6,7,8,9,10,11,12-
+    web1: 2+,3,4-
+    web2: 5+,6,7-
+    web3: 8+,9,10-
+    registers: 2
+    r0: web0
+    r1: web1
+    r1: web2
+    r1: web3
+
+┌── LR8  (min registers via basic = 5) ──
+  basic         4 regs (below req):    failed   registers_used=0  memory_webs=9
+  basic         5 regs (required):      success  registers_used=5  memory_webs=0
+  spilling      4 regs (below req):    success  registers_used=4  memory_webs=1
+  spilling      5 regs (required):      success  registers_used=5  memory_webs=0
+  splitting     4 regs (below req):    failed   registers_used=0  memory_webs=9
+  splitting     5 regs (required):      success  registers_used=5  memory_webs=0
+  free          4 regs (below req):    failed   registers_used=0  memory_webs=9
+  free          5 regs (required):      success  registers_used=5  memory_webs=0
+
+  -- Full output for LR8 --
+
+  [basic @ 5 regs]
+    Allocation: success
+    webs: 9
+    web0: 9+
+    web1: 6+,7-
+    web2: 7+,8-
+    web3: 8+,9-
+    web4: 1+,2,3,4,5,6-
+    web5: 2+,3,4,5,6-
+    web6: 3+,4,5,6,7-
+    web7: 4+,5,6,7,8-
+    web8: 5+,6,7,8,9-
+    registers: 5
+    r0: web0
+    r0: web8
+    r1: web3
+    r1: web7
+    r2: web2
+    r2: web6
+    r3: web1
+    r3: web5
+    r4: web4
+
+  [spilling @ 5 regs]
+    Allocation: success
+    webs: 9
+    web0: 9+
+    web1: 6+,7-
+    web2: 7+,8-
+    web3: 8+,9-
+    web4: 1+,2,3,4,5,6-
+    web5: 2+,3,4,5,6-
+    web6: 3+,4,5,6,7-
+    web7: 4+,5,6,7,8-
+    web8: 5+,6,7,8,9-
+    registers: 5
+    r0: web0
+    r0: web8
+    r1: web3
+    r1: web7
+    r2: web2
+    r2: web6
+    r3: web1
+    r3: web5
+    r4: web4
+
+  [splitting @ 5 regs]
+    Allocation: success
+    webs: 9
+    web0: 9+
+    web1: 6+,7-
+    web2: 7+,8-
+    web3: 8+,9-
+    web4: 1+,2,3,4,5,6-
+    web5: 2+,3,4,5,6-
+    web6: 3+,4,5,6,7-
+    web7: 4+,5,6,7,8-
+    web8: 5+,6,7,8,9-
+    registers: 5
+    r0: web0
+    r0: web8
+    r1: web3
+    r1: web7
+    r2: web2
+    r2: web6
+    r3: web1
+    r3: web5
+    r4: web4
+
+  [free @ 5 regs]
+    Allocation: success
+    webs: 9
+    web0: 9+
+    web1: 6+,7-
+    web2: 7+,8-
+    web3: 8+,9-
+    web4: 1+,2,3,4,5,6-
+    web5: 2+,3,4,5,6-
+    web6: 3+,4,5,6,7-
+    web7: 4+,5,6,7,8-
+    web8: 5+,6,7,8,9-
+    registers: 5
+    r0: web0
+    r0: web8
+    r1: web3
+    r1: web7
+    r2: web2
+    r2: web6
+    r3: web1
+    r3: web4
+    r4: web5
+
+┌── LR9  (min registers via basic = 2) ──
+  basic         1 regs (below req):    failed   registers_used=0  memory_webs=3
+  basic         2 regs (required):      success  registers_used=2  memory_webs=0
+  spilling      1 regs (below req):    success  registers_used=1  memory_webs=1
+  spilling      2 regs (required):      success  registers_used=2  memory_webs=0
+  splitting     1 regs (below req):    failed   registers_used=0  memory_webs=3
+  splitting     2 regs (required):      success  registers_used=2  memory_webs=0
+  free          1 regs (below req):    failed   registers_used=0  memory_webs=3
+  free          2 regs (required):      success  registers_used=2  memory_webs=0
+
+  -- Full output for LR9 --
+
+  [basic @ 2 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3-
+    web1: 3+,4,5-
+    web2: 2+,3,4,5-
+    registers: 2
+    r0: web2
+    r1: web0
+    r1: web1
+
+  [spilling @ 2 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3-
+    web1: 3+,4,5-
+    web2: 2+,3,4,5-
+    registers: 2
+    r0: web2
+    r1: web0
+    r1: web1
+
+  [splitting @ 2 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3-
+    web1: 3+,4,5-
+    web2: 2+,3,4,5-
+    registers: 2
+    r0: web2
+    r1: web0
+    r1: web1
+
+  [free @ 2 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3-
+    web1: 3+,4,5-
+    web2: 2+,3,4,5-
+    registers: 2
+    r0: web2
+    r1: web0
+    r1: web1
+
+┌── LR10  (min registers via basic = 3) ──
+  basic         2 regs (below req):    failed   registers_used=0  memory_webs=3
+  basic         3 regs (required):      success  registers_used=3  memory_webs=0
+  spilling      2 regs (below req):    success  registers_used=2  memory_webs=1
+  spilling      3 regs (required):      success  registers_used=3  memory_webs=0
+  splitting     2 regs (below req):    failed   registers_used=0  memory_webs=3
+  splitting     3 regs (required):      success  registers_used=3  memory_webs=0
+  free          2 regs (below req):    failed   registers_used=0  memory_webs=3
+  free          3 regs (required):      success  registers_used=3  memory_webs=0
+
+  -- Full output for LR10 --
+
+  [basic @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3,4-
+    web1: 1+,2,3,4-
+    web2: 1+,2,3,4-
+    registers: 3
+    r0: web2
+    r1: web1
+    r2: web0
+
+  [spilling @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3,4-
+    web1: 1+,2,3,4-
+    web2: 1+,2,3,4-
+    registers: 3
+    r0: web2
+    r1: web1
+    r2: web0
+
+  [splitting @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3,4-
+    web1: 1+,2,3,4-
+    web2: 1+,2,3,4-
+    registers: 3
+    r0: web2
+    r1: web1
+    r2: web0
+
+  [free @ 3 regs]
+    Allocation: success
+    webs: 3
+    web0: 1+,2,3,4-
+    web1: 1+,2,3,4-
+    web2: 1+,2,3,4-
+    registers: 3
+    r0: web0
+    r1: web1
+    r2: web2
+
+┌── LR11  (min registers via basic = 2) ──
+  basic         1 regs (below req):    failed   registers_used=0  memory_webs=4
+  basic         2 regs (required):      success  registers_used=2  memory_webs=0
+  spilling      1 regs (below req):    success  registers_used=1  memory_webs=1
+  spilling      2 regs (required):      success  registers_used=2  memory_webs=0
+  splitting     1 regs (below req):    failed   registers_used=0  memory_webs=4
+  splitting     2 regs (required):      success  registers_used=2  memory_webs=0
+  free          1 regs (below req):    failed   registers_used=0  memory_webs=4
+  free          2 regs (required):      success  registers_used=2  memory_webs=0
+
+  -- Full output for LR11 --
+
+  [basic @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 6+
+    web1: 5+,6-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 2
+    r0: web0
+    r0: web1
+    r0: web3
+    r1: web2
+
+  [spilling @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 6+
+    web1: 5+,6-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 2
+    r0: web0
+    r0: web1
+    r0: web3
+    r1: web2
+
+  [splitting @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 6+
+    web1: 5+,6-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 2
+    r0: web0
+    r0: web1
+    r0: web3
+    r1: web2
+
+  [free @ 2 regs]
+    Allocation: success
+    webs: 4
+    web0: 6+
+    web1: 5+,6-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 2
+    r0: web0
+    r0: web1
+    r0: web2
+    r1: web3
+
+┌── LR12  (min registers via basic = 1) ──
+  basic         1 regs (required):      success  registers_used=1  memory_webs=0
+  spilling      1 regs (required):      success  registers_used=1  memory_webs=0
+  splitting     1 regs (required):      success  registers_used=1  memory_webs=0
+  free          1 regs (required):      success  registers_used=1  memory_webs=0
+
+  -- Full output for LR12 --
+
+  [basic @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 10+,11,12-
+    registers: 1
+    r0: web0
+    r0: web1
+
+  [spilling @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 10+,11,12-
+    registers: 1
+    r0: web0
+    r0: web1
+
+  [splitting @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 10+,11,12-
+    registers: 1
+    r0: web0
+    r0: web1
+
+  [free @ 1 regs]
+    Allocation: success
+    webs: 2
+    web0: 1+,2,3-
+    web1: 10+,11,12-
+    registers: 1
+    r0: web0
+    r0: web1
+
+┌── LR13  (min registers via basic = 1) ──
+  basic         1 regs (required):      success  registers_used=1  memory_webs=0
+  spilling      1 regs (required):      success  registers_used=1  memory_webs=0
+  splitting     1 regs (required):      success  registers_used=1  memory_webs=0
+  free          1 regs (required):      success  registers_used=1  memory_webs=0
+
+  -- Full output for LR13 --
+
+  [basic @ 1 regs]
+    Allocation: success
+    webs: 1
+    web0: 1+,2,3+,3-,4,5-
+    registers: 1
+    r0: web0
+
+  [spilling @ 1 regs]
+    Allocation: success
+    webs: 1
+    web0: 1+,2,3+,3-,4,5-
+    registers: 1
+    r0: web0
+
+  [splitting @ 1 regs]
+    Allocation: success
+    webs: 1
+    web0: 1+,2,3+,3-,4,5-
+    registers: 1
+    r0: web0
+
+  [free @ 1 regs]
+    Allocation: success
+    webs: 1
+    web0: 1+,2,3+,3-,4,5-
+    registers: 1
+    r0: web0
+
+┌── LR14  (min registers via basic = 2) ──
+  basic         1 regs (below req):    failed   registers_used=0  memory_webs=2
+  basic         2 regs (required):      success  registers_used=2  memory_webs=0
+  spilling      1 regs (below req):    success  registers_used=1  memory_webs=1
+  spilling      2 regs (required):      success  registers_used=2  memory_webs=0
+  splitting     1 regs (below req):    failed   registers_used=0  memory_webs=2
+  splitting     2 regs (required):      success  registers_used=2  memory_webs=0
+  free          1 regs (below req):    failed   registers_used=0  memory_webs=2
+  free          2 regs (required):      success  registers_used=2  memory_webs=0
+
+  -- Full output for LR14 --
+
+  [basic @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+
+    web1: 1+,2,3,4-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [spilling @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+
+    web1: 1+,2,3,4-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [splitting @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+
+    web1: 1+,2,3,4-
+    registers: 2
+    r0: web1
+    r1: web0
+
+  [free @ 2 regs]
+    Allocation: success
+    webs: 2
+    web0: 2+
+    web1: 1+,2,3,4-
+    registers: 2
+    r0: web0
+    r1: web1
+
+┌── LR15  (min registers via basic = 4) ──
+  basic         3 regs (below req):    failed   registers_used=0  memory_webs=4
+  basic         4 regs (required):      success  registers_used=4  memory_webs=0
+  spilling      3 regs (below req):    success  registers_used=3  memory_webs=1
+  spilling      4 regs (required):      success  registers_used=4  memory_webs=0
+  splitting     3 regs (below req):    failed   registers_used=0  memory_webs=4
+  splitting     4 regs (required):      success  registers_used=4  memory_webs=0
+  free          3 regs (below req):    failed   registers_used=0  memory_webs=4
+  free          4 regs (required):      success  registers_used=4  memory_webs=0
+
+  -- Full output for LR15 --
+
+  [basic @ 4 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5-
+    web1: 2+,3,4,5-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 4
+    r0: web3
+    r1: web2
+    r2: web1
+    r3: web0
+
+  [spilling @ 4 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5-
+    web1: 2+,3,4,5-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 4
+    r0: web3
+    r1: web2
+    r2: web1
+    r3: web0
+
+  [splitting @ 4 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5-
+    web1: 2+,3,4,5-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 4
+    r0: web3
+    r1: web2
+    r2: web1
+    r3: web0
+
+  [free @ 4 regs]
+    Allocation: success
+    webs: 4
+    web0: 1+,2,3,4,5-
+    web1: 2+,3,4,5-
+    web2: 3+,4,5-
+    web3: 4+,5-
+    registers: 4
+    r0: web0
+    r1: web1
+    r2: web2
+    r3: web3
+
+================================================================
+END OF RESULTS

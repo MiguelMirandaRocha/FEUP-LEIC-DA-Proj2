@@ -19,11 +19,15 @@
 # 08 call print, 1
 #
 # --- EXPECTED OUTCOME ---
-# Minimum Registers: 2
+# Minimum Registers: 3
 # Webs: 3 (sum, i, t1)
-# Interference: 'sum' and 'i' interfere heavily because they span the loop.
-# 't1' is short-lived and hands off to 'sum', but interferes with 'i'.
-# sum: r0, i: r1, t1: r0
+# Interference: all three webs interfere pairwise (K3).
+#   sum and i share lines 2-6 without a handoff -> interfere.
+#   i and t1 share line 4 (i is a midpoint, t1 is alive) -> interfere.
+#   sum and t1 share line 3 (sum is a midpoint, t1 starts +) -> interfere.
+#     Note: t1(-) and sum(+) do hand off at line 4, but they already
+#     interfere at line 3, so the handoff does not eliminate the edge.
+# r0: sum, r1: i, r2: t1
 
 sum: 1+,2,3,4-
 sum: 4+,5,6,7,8-

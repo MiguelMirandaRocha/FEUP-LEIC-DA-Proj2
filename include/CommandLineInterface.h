@@ -1,4 +1,5 @@
-#pragma once
+#ifndef COMMANDLINEINTERFACE_H
+#define COMMANDLINEINTERFACE_H
 #include "Types.h"
 #include "RegisterConfig.h"
 #include <string>
@@ -19,3 +20,5 @@ public:
     static void printWebs(const std::vector<Web> &webs);
     static void printErrors(const std::vector<std::string> &errors);
 };
+
+#endif

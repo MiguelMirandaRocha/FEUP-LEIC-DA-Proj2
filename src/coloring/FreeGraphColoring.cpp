@@ -1,4 +1,4 @@
-#include "FreeGraphColoring.h"
+#include "coloring/FreeGraphColoring.h"
 #include <set>
 #include <unordered_map>
 #include <unordered_set>

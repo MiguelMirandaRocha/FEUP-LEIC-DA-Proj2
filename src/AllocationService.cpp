@@ -1,9 +1,9 @@
 #include "AllocationService.h"
-#include "BasicGraphColoring.h"
-#include "FreeGraphColoring.h"
+#include "coloring/BasicGraphColoring.h"
+#include "coloring/FreeGraphColoring.h"
 #include "InterferenceBuilder.h"
-#include "SpillingGraphColoring.h"
-#include "SplittingGraphColoring.h"
+#include "coloring/SpillingGraphColoring.h"
+#include "coloring/SplittingGraphColoring.h"
 #include <map>
 #include <set>
 

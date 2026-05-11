@@ -1,9 +1,9 @@
 #include "Application.h"
 #include "AllocationService.h"
 #include "CommandLineInterface.h"
-#include "LiveRangeParser.h"
+#include "parsing/LiveRangeParser.h"
 #include "WebBuilder.h"
-#include "RegistersParser.h"
+#include "parsing/RegistersParser.h"
 #include "OutputWriter.h"
 #include <filesystem>
 #include <iostream>

@@ -1,4 +1,4 @@
-#include "GraphColoringUtils.h"
+#include "coloring/GraphColoringUtils.h"
 #include <unordered_set>
 
 using namespace std;

@@ -1,5 +1,5 @@
-#include "SpillingGraphColoring.h"
-#include "BasicGraphColoring.h"
+#include "coloring/SpillingGraphColoring.h"
+#include "coloring/BasicGraphColoring.h"
 #include <algorithm>
 
 using namespace std;

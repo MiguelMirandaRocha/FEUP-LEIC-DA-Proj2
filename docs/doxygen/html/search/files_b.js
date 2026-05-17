@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['spillinggraphcoloring_2ecpp_0',['SpillingGraphColoring.cpp',['../_spilling_graph_coloring_8cpp.html',1,'']]],
-  ['spillinggraphcoloring_2eh_1',['SpillingGraphColoring.h',['../_spilling_graph_coloring_8h.html',1,'']]],
-  ['splittinggraphcoloring_2ecpp_2',['SplittingGraphColoring.cpp',['../_splitting_graph_coloring_8cpp.html',1,'']]],
-  ['splittinggraphcoloring_2eh_3',['SplittingGraphColoring.h',['../_splitting_graph_coloring_8h.html',1,'']]],
-  ['stringutils_2ecpp_4',['StringUtils.cpp',['../_string_utils_8cpp.html',1,'']]],
-  ['stringutils_2eh_5',['StringUtils.h',['../_string_utils_8h.html',1,'']]]
+  ['spillinggraphcoloring_2ecpp_257',['SpillingGraphColoring.cpp',['../SpillingGraphColoring_8cpp.html',1,'']]],
+  ['spillinggraphcoloring_2eh_258',['SpillingGraphColoring.h',['../SpillingGraphColoring_8h.html',1,'']]],
+  ['splittinggraphcoloring_2ecpp_259',['SplittingGraphColoring.cpp',['../SplittingGraphColoring_8cpp.html',1,'']]],
+  ['splittinggraphcoloring_2eh_260',['SplittingGraphColoring.h',['../SplittingGraphColoring_8h.html',1,'']]],
+  ['stringutils_2ecpp_261',['StringUtils.cpp',['../StringUtils_8cpp.html',1,'']]],
+  ['stringutils_2eh_262',['StringUtils.h',['../StringUtils_8h.html',1,'']]]
 ];

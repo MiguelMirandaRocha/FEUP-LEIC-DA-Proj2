@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['basicgraphcoloring_0',['BasicGraphColoring',['../class_basic_graph_coloring.html',1,'']]]
+  ['basicgraphcoloring_212',['BasicGraphColoring',['../classBasicGraphColoring.html',1,'']]]
 ];

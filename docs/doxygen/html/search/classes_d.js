@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['web_0',['Web',['../struct_web.html',1,'']]],
-  ['webbuilder_1',['WebBuilder',['../class_web_builder.html',1,'']]]
+  ['web_229',['Web',['../structWeb.html',1,'']]],
+  ['webbuilder_230',['WebBuilder',['../classWebBuilder.html',1,'']]]
 ];

@@ -1,0 +1,11 @@
+digraph "Application"
+{
+ // LATEX_PDF_SIZE
+  edge [fontname="Helvetica",fontsize="10",labelfontname="Helvetica",labelfontsize="10"];
+  node [fontname="Helvetica",fontsize="10",shape=record];
+  Node1 [label="Application",height=0.2,width=0.4,color="black", fillcolor="grey75", style="filled", fontcolor="black",tooltip="Top-level controller: coordinates file loading, allocation, and output for interactive and batch mode..."];
+  Node2 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" allocationResult_" ,fontname="Helvetica"];
+  Node2 [label="AllocationResult",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$structAllocationResult.html",tooltip="Result returned by AllocationService after a coloring attempt."];
+  Node3 -> Node1 [dir="back",color="darkorchid3",fontsize="10",style="dashed",label=" registerConfig_" ,fontname="Helvetica"];
+  Node3 [label="RegisterConfig",height=0.2,width=0.4,color="black", fillcolor="white", style="filled",URL="$structRegisterConfig.html",tooltip="Parsed contents of the registers input file."];
+}

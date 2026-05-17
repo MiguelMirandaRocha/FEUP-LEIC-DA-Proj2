@@ -32,11 +32,24 @@ If no output file is given, results are printed to standard output. If the outpu
 
 ## Documentation
 
+This command generates or updates all documentation under `docs/doxygen/html/`:
+
+```bash
+doxygen Doxyfile
+```
+
 For the full API reference, open the docs in a browser:
 
 ```bash
 # macOS
 open docs/doxygen/html/index.html
-# Linux
-xdg-open docs/doxygen/html/index.html
+
+# WSL
+explorer.exe "$(wslpath -w docs/doxygen/html/index.html)"
 ```
+
+## Group
+
+Class 13, Group 6
+Eduarda Magno - up202305236@up.pt
+Miguel Rocha - up202405484@up.pt

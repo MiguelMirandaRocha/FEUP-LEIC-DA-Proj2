@@ -53,3 +53,21 @@ explorer.exe "$(wslpath -w docs/doxygen/html/index.html)"
 Class 13, Group 6
 Eduarda Magno - up202305236@up.pt
 Miguel Rocha - up202405484@up.pt
+
+
+
+## Demo — Batch Examples
+
+All commands run from the project root. 
+
+**Success — 2 registers, basic algorithm:**
+
+```bash
+./build/myProg -b datasets/provided/ranges/ranges1.txt datasets/provided/registers/registers2.txt
+```
+
+**Save results to file** (written to `datasets/output/`):
+
+```bash
+./build/myProg -b datasets/provided/ranges/ranges1.txt datasets/provided/registers/registers2.txt result.txt
+```

@@ -1,7 +1,33 @@
 # Register Allocator
 
-Compiler register allocation tool based on web interference graphs and graph coloring.
-Given live-range descriptions for program variables, the program builds live webs, constructs the interference graph, and assigns each web to a physical register or to memory.
+<p align="center">
+  <img src="GraphColoring.png" width="400"/>
+</p>
+
+![Project Grade](https://img.shields.io/badge/Project_Grade-18.5%2F20*-1E90FF?style=for-the-badge&labelColor=21262d)
+![Course](https://img.shields.io/badge/Course-DA-1E90FF?style=for-the-badge&labelColor=21262d)
+![Course Grade](https://img.shields.io/badge/Course_Grade-17%2F20-1E90FF?style=for-the-badge&labelColor=21262d)
+![Year](https://img.shields.io/badge/Year-2025%2F26-1E90FF?style=for-the-badge&labelColor=21262d)
+
+## Project Description
+
+As described on the [`ProjectDescription.pdf`](./ProjectDescription.pdf) this project is a compiler register allocation tool based on graph coloring and web interference theory. The project is based on strict rules and a pattern only described by my teacher for the live webs, however, the algorithmic implementation after these are built is pretty standard. 
+
+This project was developed by myself (up202405484@up.pt) and Eduarda Magno (up202305236@up.pt) for the Design de Algoritmos (DA) course unit, FEUP, 2025/26.
+
+> This repository is a personal mirror (with full commit history preserved) of the original group submission on the FEUP Repo.
+
+## My Contribution
+
+Since this project was done by just 2 people, we both had impact in most areas. However, I contributed mainly to the following:
+- `LiveRangeParser` and `RegistersParser` (parsing live ranges and register configs);
+- `WebBuilder` (building live webs from parsed ranges);
+- `InterferenceBuilder` (constructing the interference graph);
+- `CommandLineInterface`, interactive and batch modes;
+- `BasicGraphColoring` and the shared `GraphColoringUtils`;
+- Doxygen documentation.
+
+Eduarda focused on the more advanced graph coloring strategies (`FreeGraphColoring`, `SpillingGraphColoring`, `SplittingGraphColoring`), error handling, the `OutputWriter`, and wiring batch mode to the allocation pipeline.
 
 ## Building
 
@@ -47,14 +73,6 @@ open docs/doxygen/html/index.html
 # WSL
 explorer.exe "$(wslpath -w docs/doxygen/html/index.html)"
 ```
-
-## Group
-
-Class 13, Group 6
-Eduarda Magno - up202305236@up.pt
-Miguel Rocha - up202405484@up.pt
-
-
 
 ## Demo — Batch Examples
 
